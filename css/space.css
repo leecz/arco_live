@@ -1,0 +1,40 @@
+.ar-space {
+  display: inline-flex;
+  flex-direction: row;
+  column-gap: var(--ar-space-column-gap);
+  row-gap: var(--ar-space-row-gap);
+
+  &[data-direction="vertical"] {
+    flex-direction: column;
+  }
+
+  &[data-align="start"] {
+    align-items: flex-start;
+  }
+
+  &[data-align="end"] {
+    align-items: flex-end;
+  }
+
+  &[data-align="center"] {
+    align-items: center;
+  }
+
+  &[data-align="baseline"] {
+    align-items: baseline;
+  }
+
+  &[data-wrap] {
+    flex-wrap: wrap;
+  }
+}
+
+.ar-space-item,
+.ar-space-split {
+  display: inline-flex;
+  min-inline-size: 0;
+}
+
+.ar-space-split {
+  align-items: center;
+}

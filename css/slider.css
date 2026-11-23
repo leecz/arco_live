@@ -1,0 +1,294 @@
+.ar-slider {
+  --ar-slider-progress: 0%;
+  --ar-slider-direction: to right;
+
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: 6px;
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-reverse],
+  &[data-orientation="horizontal"]:dir(rtl) {
+    --ar-slider-direction: to left;
+  }
+}
+
+.ar-slider-label {
+  align-self: flex-start;
+  color: var(--ar-color-text);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ar-slider-description {
+  color: var(--ar-color-text-secondary);
+  font-size: var(--ar-font-size-small);
+  line-height: 1.5;
+}
+
+.ar-slider-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 40px;
+  margin-block-end: var(--ar-spacing-5);
+}
+
+.ar-slider-track {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  z-index: 0;
+  block-size: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    var(--ar-slider-direction),
+    var(--ar-color-primary) 0%,
+    var(--ar-color-primary) var(--ar-slider-progress),
+    var(--ar-color-fill-hover) var(--ar-slider-progress),
+    var(--ar-color-fill-hover) 100%
+  );
+  translate: 0 -50%;
+}
+
+.ar-slider-input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 40px;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    block-size: 2px;
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    inline-size: 12px;
+    block-size: 12px;
+    margin-block-start: -5px;
+    border: 2px solid var(--ar-color-primary);
+    border-radius: 50%;
+    appearance: none;
+    background: var(--ar-color-background);
+    transition: scale 120ms ease;
+  }
+
+  &::-moz-range-track {
+    block-size: 2px;
+    background: transparent;
+  }
+
+  &::-moz-range-thumb {
+    inline-size: 8px;
+    block-size: 8px;
+    border: 2px solid var(--ar-color-primary);
+    border-radius: 50%;
+    background: var(--ar-color-background);
+    transition: scale 120ms ease;
+  }
+
+  &:hover::-webkit-slider-thumb,
+  &:focus-visible::-webkit-slider-thumb {
+    scale: 1.2;
+  }
+
+  &:hover::-moz-range-thumb,
+  &:focus-visible::-moz-range-thumb {
+    scale: 1.2;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 2px;
+    outline-radius: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+
+    &::-webkit-slider-thumb {
+      border-color: var(--ar-color-fill-active);
+    }
+
+    &::-moz-range-thumb {
+      border-color: var(--ar-color-fill-active);
+    }
+  }
+}
+
+.ar-slider-tooltip {
+  position: absolute;
+  inset-block-end: calc(100% + 4px);
+  inset-inline-start: var(--ar-slider-progress);
+  z-index: 2;
+  display: none;
+  padding: 2px 6px;
+  border-radius: var(--ar-control-radius);
+  background: var(--ar-color-text);
+  color: var(--ar-color-background);
+  font-size: var(--ar-font-size-small);
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.ar-slider-control:hover .ar-slider-tooltip,
+.ar-slider-control:focus-within .ar-slider-tooltip,
+.ar-slider[data-tooltip-visible] .ar-slider-tooltip {
+  display: block;
+}
+
+.ar-slider-ticks {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ar-slider-tick {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: var(--ar-slider-position);
+  inline-size: 1px;
+  block-size: 3px;
+  background: var(--ar-color-fill-active);
+}
+
+.ar-slider-marks {
+  position: absolute;
+  inset-block-start: calc(100% + 2px);
+  inset-inline: 0;
+}
+
+.ar-slider-mark {
+  position: absolute;
+  inset-inline-start: var(--ar-slider-position);
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ar-color-text-secondary);
+  font: inherit;
+  font-size: var(--ar-font-size-small);
+  white-space: nowrap;
+  translate: -50% 0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ar-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+  }
+}
+
+.ar-slider[data-orientation="horizontal"][data-reverse]:dir(ltr) {
+  & .ar-slider-tooltip {
+    inset-inline-start: calc(100% - var(--ar-slider-progress));
+  }
+
+  & :is(.ar-slider-tick, .ar-slider-mark) {
+    inset-inline-start: calc(100% - var(--ar-slider-position));
+  }
+}
+
+.ar-slider[data-orientation="horizontal"]:dir(rtl) {
+  & :is(.ar-slider-tooltip, .ar-slider-mark) {
+    translate: 50% 0;
+  }
+}
+
+.ar-slider[data-orientation="vertical"] {
+  --ar-slider-direction: to top;
+
+  &[data-reverse] {
+    --ar-slider-direction: to bottom;
+  }
+
+  & .ar-slider-control {
+    inline-size: 32px;
+    block-size: 200px;
+    margin-block-end: var(--ar-spacing-5);
+  }
+
+  & .ar-slider-track {
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 2px;
+    block-size: auto;
+    translate: -50% 0;
+  }
+
+  & .ar-slider-input {
+    width: 32px;
+    height: 200px;
+    writing-mode: vertical-lr;
+  }
+
+  & .ar-slider-tooltip {
+    inset-block-start: calc(100% - var(--ar-slider-progress));
+    inset-block-end: auto;
+    inset-inline-start: auto;
+    inset-inline-end: calc(100% + 8px);
+    translate: 0 -50%;
+  }
+
+  & .ar-slider-ticks {
+    inset-block: 0;
+    inset-inline-start: 50%;
+  }
+
+  & .ar-slider-tick {
+    inset-block-start: calc(100% - var(--ar-slider-position));
+    inset-inline-start: -1px;
+    inline-size: 3px;
+    block-size: 1px;
+  }
+
+  & .ar-slider-marks {
+    inset-block: 0;
+    inset-inline-start: calc(100% + 8px);
+  }
+
+  & .ar-slider-mark {
+    inset-block-start: calc(100% - var(--ar-slider-position));
+    inset-inline-start: 0;
+    translate: 0 -50%;
+  }
+
+  &[data-reverse] .ar-slider-tooltip {
+    inset-block-start: var(--ar-slider-progress);
+  }
+
+  &[data-reverse] :is(.ar-slider-tick, .ar-slider-mark) {
+    inset-block-start: var(--ar-slider-position);
+  }
+}
+
+.ar-slider:has(.ar-slider-input:disabled) .ar-slider-track {
+  background: var(--ar-color-fill-hover);
+}

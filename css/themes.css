@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+}
+
+:where([data-ar-theme="dark"], .ar-dark) {
+  color-scheme: dark;
+  --ar-color-primary-light-1: rgb(22 93 255 / 20%);
+  --ar-color-primary-light-2: rgb(22 93 255 / 35%);
+  --ar-color-primary-light-3: rgb(22 93 255 / 50%);
+  --ar-color-danger-light-1: rgb(245 63 63 / 20%);
+  --ar-color-danger-light-2: rgb(245 63 63 / 35%);
+  --ar-color-danger-light-3: rgb(245 63 63 / 50%);
+  --ar-color-success-light-1: rgb(0 180 42 / 20%);
+  --ar-color-success-light-2: rgb(0 180 42 / 35%);
+  --ar-color-success-light-3: rgb(0 180 42 / 50%);
+  --ar-color-warning-light-1: rgb(255 125 0 / 20%);
+  --ar-color-warning-light-2: rgb(255 125 0 / 35%);
+  --ar-color-warning-light-3: rgb(255 125 0 / 50%);
+  --ar-color-text: #f7f8fa;
+  --ar-color-text-secondary: #c9cdd4;
+  --ar-color-text-placeholder: #86909c;
+  --ar-color-background: #17171a;
+  --ar-color-fill-disabled: #2e2e30;
+  --ar-color-fill: #2e2e30;
+  --ar-color-fill-hover: #484849;
+  --ar-color-fill-active: #5e5e60;
+  --ar-color-border: #484849;
+
+  --ar-table-border-color: var(--ar-color-border);
+  --ar-table-header-bg: var(--ar-color-fill);
+  --ar-table-header-hover-bg: var(--ar-color-fill-hover);
+  --ar-table-header-sorted-bg: var(--ar-color-fill-hover);
+  --ar-table-body-bg: var(--ar-color-background);
+  --ar-table-row-hover-bg: var(--ar-color-fill);
+  --ar-table-stripe-bg: var(--ar-color-fill);
+  --ar-table-selected-bg: var(--ar-color-primary-light-1);
+  --ar-table-expanded-bg: var(--ar-color-fill);
+  --ar-table-sorter-color: var(--ar-color-text-placeholder);
+
+  --ar-input-bg: var(--ar-color-fill);
+  --ar-input-bg-hover: var(--ar-color-fill-hover);
+  --ar-input-bg-focus: var(--ar-color-background);
+  --ar-input-bg-disabled: var(--ar-color-fill-disabled);
+}

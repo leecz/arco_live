@@ -1,0 +1,17 @@
+@layer arco.tokens, arco.components;
+
+@import "./tokens.css" layer(arco.tokens);
+@import "./themes.css" layer(arco.tokens);
+@import "./icon.css" layer(arco.components);
+@import "./button.css" layer(arco.components);
+@import "./button_group.css" layer(arco.components);
+@import "./space.css" layer(arco.components);
+@import "./table.css" layer(arco.components);
+@import "./input.css" layer(arco.components);
+@import "./checkbox.css" layer(arco.components);
+@import "./select.css" layer(arco.components);
+@import "./radio.css" layer(arco.components);
+@import "./switch.css" layer(arco.components);
+@import "./slider.css" layer(arco.components);
+@import "./form.css" layer(arco.components);
+@import "./date_picker.css" layer(arco.components);

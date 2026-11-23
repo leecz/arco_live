@@ -1,17 +1,27 @@
 # The directory Mix will write compiled artifacts to.
 /_build/
+/storybook/_build/
 
 # If you run "mix test --cover", coverage assets end up here.
 /cover/
+/storybook/cover/
 
 # The directory Mix downloads your dependencies sources to.
 /deps/
+/storybook/deps/
 
 # Where third-party dependencies like ExDoc output generated docs.
 /doc/
+/storybook/doc/
 
 # Temporary files, for example, from tests.
 /tmp/
+/storybook/tmp/
+
+# JavaScript dependencies and Storybook build output.
+/node_modules/
+/storybook/node_modules/
+/storybook/priv/static/assets/
 
 # If the VM crashes, it generates a dump, let's ignore it too.
 erl_crash.dump
@@ -22,3 +32,5 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 arco_live-*.tar
 
+.DS_Store
+/dev_docs/

@@ -1,0 +1,48 @@
+.ar-button-group {
+  display: inline-flex;
+  vertical-align: middle;
+
+  > .ar-button {
+    border-radius: 0;
+
+    &:not(:first-child) {
+      margin-inline-start: -1px;
+    }
+
+    &:first-child {
+      border-start-start-radius: var(--ar-control-radius);
+      border-end-start-radius: var(--ar-control-radius);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--ar-control-radius);
+      border-end-end-radius: var(--ar-control-radius);
+    }
+
+    &[data-shape="round"]:first-child {
+      border-start-start-radius: 999px;
+      border-end-start-radius: 999px;
+    }
+
+    &[data-shape="round"]:last-child {
+      border-start-end-radius: 999px;
+      border-end-end-radius: 999px;
+    }
+
+    &:only-child {
+      border-radius: var(--ar-control-radius);
+
+      &[data-shape="round"] {
+        border-radius: 999px;
+      }
+
+      &[data-shape="circle"] {
+        border-radius: 50%;
+      }
+    }
+
+    &:is([data-variant="outline"], [data-variant="dashed"]):is(:hover, :active) {
+      z-index: 2;
+    }
+  }
+}

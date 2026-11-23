@@ -1,0 +1,72 @@
+.ar-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.125em;
+  pointer-events: none;
+}
+
+.ar-icon[data-spin] {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ar-icon-spin 1s linear infinite;
+  }
+}
+
+.ar-icon-transition {
+  display: inline-grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ar-icon-transition > [data-part="icon-from"],
+.ar-icon-transition > [data-part="icon-to"] {
+  grid-area: 1 / 1;
+  display: inline-flex;
+}
+
+.ar-icon-transition[data-ready] > [data-part="icon-from"],
+.ar-icon-transition[data-ready] > [data-part="icon-to"] {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.ar-icon-transition > [data-part="icon-to"] {
+  opacity: 0;
+}
+
+.ar-icon-transition[data-transition="crossfade_rotate"] > [data-part="icon-to"] {
+  transform: rotate(-90deg);
+}
+
+.ar-icon-transition[data-active] > [data-part="icon-from"] {
+  opacity: 0;
+}
+
+.ar-icon-transition[data-transition="crossfade_rotate"][data-active] > [data-part="icon-from"] {
+  transform: rotate(90deg);
+}
+
+.ar-icon-transition[data-active] > [data-part="icon-to"] {
+  opacity: 1;
+}
+
+.ar-icon-transition[data-transition="crossfade_rotate"][data-active] > [data-part="icon-to"] {
+  transform: rotate(0);
+}
+
+[dir="rtl"] [data-rtl-mirror] {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-icon-transition > [data-part="icon-from"],
+  .ar-icon-transition > [data-part="icon-to"] {
+    transition: none;
+  }
+}
+
+@keyframes ar-icon-spin {
+  to {
+    rotate: 1turn;
+  }
+}

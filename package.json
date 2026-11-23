@@ -1,0 +1,30 @@
+{
+  "name": "arco_live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Arco Design inspired components for Phoenix LiveView",
+  "license": "MIT",
+  "exports": {
+    ".": "./priv/static/arco_live.js",
+    "./arco_live.css": "./priv/static/arco_live.css",
+    "./tokens.css": "./priv/static/tokens.css"
+  },
+  "sideEffects": [
+    "./priv/static/*.css",
+    "./priv/static/arco_live.js"
+  ],
+  "scripts": {
+    "build:js": "esbuild js/index.js --bundle --minify --sourcemap --format=esm --target=es2022 --outfile=priv/static/arco_live.js",
+    "build:css": "esbuild css/arco_live.css --bundle --minify --sourcemap --outfile=priv/static/arco_live.css",
+    "build:tokens": "esbuild css/tokens.css --bundle --minify --sourcemap --outfile=priv/static/tokens.css",
+    "build": "npm run build:js && npm run build:css && npm run build:tokens",
+    "test": "vitest run test/js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "input-switch-polyfill": "^1.12.0",
+    "vitest": "^5.1.1"
+  }
+}
