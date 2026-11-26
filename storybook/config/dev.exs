@@ -7,7 +7,7 @@ config :arco_live_storybook, ArcoLiveStorybookWeb.Endpoint,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: String.duplicate("arco-live-development", 4),
-  reloadable_apps: [:arco_live],
+  reloadable_apps: [:arco_live, :arco_live_storybook],
   watchers: [
     esbuild_js:
       {Esbuild, :install_and_run, [:arco_live_storybook_js, ~w(--sourcemap=inline --watch)]},

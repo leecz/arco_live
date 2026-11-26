@@ -31,8 +31,7 @@ defmodule ArcoLive.RadioTest do
         checked: true,
         disabled: true,
         required: true,
-        status: "error",
-        description: "Only you can see this"
+        status: "error"
       )
 
     assert html =~ "checked"
@@ -41,7 +40,6 @@ defmodule ArcoLive.RadioTest do
     assert html =~ "ar-radio-required"
     assert html =~ ~s(data-status="error")
     assert html =~ ~s(aria-invalid="true")
-    assert html =~ "Only you can see this"
   end
 
   test "renders rich labels and a button-style radio" do
@@ -102,21 +100,20 @@ defmodule ArcoLive.RadioTest do
     assert html =~ ~s(value="private" checked)
   end
 
-  test "supports vertical groups, disabled options, and option descriptions" do
+  test "supports vertical groups and disabled options" do
     html =
       render_component(&Radio.radio_group/1,
         id: "features",
         name: "features",
         direction: "vertical",
         options: [
-          %{label: "Comments", value: "comments", description: "Allow replies"},
+          %{label: "Comments", value: "comments"},
           %{label: "Sharing", value: "sharing", disabled: true}
         ],
         disabled: true
       )
 
     assert html =~ ~s(data-direction="vertical")
-    assert html =~ "Allow replies"
     assert html =~ "disabled"
   end
 

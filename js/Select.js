@@ -132,7 +132,7 @@ class Select extends Component {
     const selectedItems = this.items().filter((item) => values.includes(item.value));
     const wrapper = this.el.querySelector("[data-part='label-wrapper']");
     const label = this.el.querySelector("[data-part='label']");
-    const placeholder = wrapper?.dataset.placeholder || "Select an option";
+    const placeholder = wrapper?.dataset.placeholder || "请选择";
 
     if (this.multiple()) {
       if (label) {

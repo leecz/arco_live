@@ -111,9 +111,8 @@ defmodule ArcoLive.Storybook.DatePicker do
         id: :rtl,
         attributes: %{
           name: "rtl",
-          label: "تاريخ الميلاد",
+          label: "出生日期",
           value: "2024-06-15",
-          locale: "ar",
           dir: "rtl"
         }
       }

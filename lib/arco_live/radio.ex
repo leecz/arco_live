@@ -32,7 +32,6 @@ defmodule ArcoLive.Radio do
   )
 
   attr(:label, :string, default: nil, doc: "Visible label. Provide this or the default slot.")
-  attr(:description, :string, default: nil, doc: "Helper text linked through aria-describedby.")
 
   attr(:status, :string,
     values: ["default" | @radio_statuses],
@@ -68,7 +67,6 @@ defmodule ArcoLive.Radio do
       |> assign(:class, ["ar-radio", class])
       |> assign(:style, custom_style)
       |> assign(:direction, direction)
-      |> assign(:describedby, assigns.description && "#{id}-description")
 
     ~H"""
     <label
@@ -91,15 +89,11 @@ defmodule ArcoLive.Radio do
         disabled={@disabled}
         required={@required}
         aria-invalid={@status == "error" && "true"}
-        aria-describedby={@describedby}
         {@rest}
       />
       <span class="ar-radio-content">
         {if is_nil(@label), do: render_slot(@inner_block), else: @label}
         <span :if={@required && @show_required} class="ar-radio-required" aria-hidden="true">*</span>
-      </span>
-      <span :if={@description} id={"#{@id}-description"} class="ar-radio-description">
-        {@description}
       </span>
     </label>
     """
@@ -112,7 +106,7 @@ defmodule ArcoLive.Radio do
 
   attr(:options, :list,
     default: [],
-    doc: "Option labels/values or maps with label/value/disabled/description."
+    doc: "Option labels/values or maps with label/value/disabled."
   )
 
   attr(:label, :string, default: nil, doc: "Visible legend for the radio group.")
@@ -163,7 +157,6 @@ defmodule ArcoLive.Radio do
   slot :radio do
     attr(:value, :any, required: true, doc: "Value submitted for this option.")
     attr(:label, :string, required: true, doc: "Visible option label.")
-    attr(:description, :string, doc: "Helper text for this option.")
     attr(:disabled, :boolean, doc: "Disables this option.")
   end
 
@@ -231,7 +224,6 @@ defmodule ArcoLive.Radio do
           name={@name}
           value={option.value}
           label={option.label}
-          description={option.description}
           checked={selected?(@value, option.value)}
           disabled={@disabled || option.disabled}
           required={@required}
@@ -262,13 +254,12 @@ defmodule ArcoLive.Radio do
     %{
       value: value,
       label: label,
-      disabled: Map.get(option, :disabled) || Map.get(option, "disabled") || false,
-      description: Map.get(option, :description) || Map.get(option, "description")
+      disabled: Map.get(option, :disabled) || Map.get(option, "disabled") || false
     }
   end
 
   defp normalize_option(value) do
-    %{value: value, label: to_string(value), disabled: false, description: nil}
+    %{value: value, label: to_string(value), disabled: false}
   end
 
   defp selected?(nil, _value), do: false

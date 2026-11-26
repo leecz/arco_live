@@ -109,7 +109,7 @@ defmodule ArcoLive.TableTest do
       )
 
     assert html =~ ~s(type="checkbox")
-    assert html =~ ~s(aria-label="Select row: 1")
+    assert html =~ ~s(aria-label="选择行: 1")
     assert html =~ "checked"
     assert html =~ "disabled"
     assert html =~ ~s(phx-click="select-user")
@@ -129,6 +129,7 @@ defmodule ArcoLive.TableTest do
 
     assert html =~ ~s(aria-expanded="false")
     assert html =~ ~s(aria-controls="users-row-1-expanded")
+    assert html =~ ~s(aria-label="切换行详情")
     assert html =~ "toggle_attr"
     assert html =~ "About Jane"
     assert html =~ ~s(data-state="collapsed")
@@ -164,19 +165,26 @@ defmodule ArcoLive.TableTest do
 
   test "renders default and custom empty states" do
     html = render_table(rows: [])
-    assert html =~ "No data"
+    assert html =~ "暂无数据"
     assert html =~ "ar-table-empty"
+
+    rtl = render_table(rows: [], dir: "rtl")
+    assert rtl =~ ~s(dir="rtl")
+    assert rtl =~ "暂无数据"
 
     html = render_table(rows: [], empty: slot(:empty, fn -> "Nothing here" end))
     assert html =~ "Nothing here"
-    refute html =~ "No data"
+    refute html =~ "暂无数据"
   end
 
   test "renders loading state with accessible busy state" do
-    html = render_table(loading: true, loading_text: "Loading users")
+    html = render_table(loading: true)
     assert html =~ ~s(aria-busy="true")
-    assert html =~ "Loading users"
+    assert html =~ "加载中"
     assert html =~ "ar-table-spinner"
+
+    custom = render_table(loading: true, loading_text: "Loading users")
+    assert custom =~ "Loading users"
   end
 
   test "configures keyboard-accessible scrolling and sticky headers" do
@@ -184,7 +192,7 @@ defmodule ArcoLive.TableTest do
 
     assert html =~ ~s(role="region")
     assert html =~ ~s(tabindex="0")
-    assert html =~ ~s(aria-label="Scrollable table")
+    assert html =~ ~s(aria-label="可滚动表格")
     assert html =~ "--ar-table-scroll-x:900px"
     assert html =~ "--ar-table-scroll-y:20rem"
     assert html =~ ~s(data-scroll-y)

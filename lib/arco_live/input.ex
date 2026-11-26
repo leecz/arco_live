@@ -82,7 +82,7 @@ defmodule ArcoLive.Input do
   )
 
   attr(:clear_label, :string,
-    default: "Clear input",
+    default: "清除输入",
     doc: "Accessible label for the clear button."
   )
 
@@ -107,12 +107,12 @@ defmodule ArcoLive.Input do
   )
 
   attr(:show_password_label, :string,
-    default: "Show password",
+    default: "显示密码",
     doc: "Accessible label used when the password is hidden."
   )
 
   attr(:hide_password_label, :string,
-    default: "Hide password",
+    default: "隐藏密码",
     doc: "Accessible label used when the password is visible."
   )
 

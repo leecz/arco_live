@@ -134,6 +134,67 @@ defmodule ArcoLiveTest do
     assert html =~ "Birthday"
   end
 
+  test "imports ar_date_range_picker" do
+    html =
+      render_component(&ar_date_range_picker/1,
+        id: "travel-dates",
+        name: "travel_dates",
+        value: ["2024-06-10", "2024-06-20"],
+        label: "出行日期"
+      )
+
+    assert html =~ ~s(class="ar-date-picker ar-date-range-picker")
+    assert html =~ "2024-06-10"
+    assert html =~ "2024-06-20"
+    assert html =~ "出行日期"
+  end
+
+  test "imports ar_tree and ar_tree_select" do
+    nodes = [%{key: "documents", label: "文档", children: [%{key: "guides", label: "指南"}]}]
+
+    tree =
+      render_component(&ar_tree/1, id: "documents", nodes: nodes, expanded_keys: ["documents"])
+
+    assert tree =~ ~s(phx-hook="ArcoLiveTree")
+    assert tree =~ "指南"
+
+    select = render_component(&ar_tree_select/1, id: "category", nodes: nodes, value: "guides")
+    assert select =~ ~s(phx-hook="ArcoLiveTreeSelect")
+    assert select =~ "指南"
+  end
+
+  test "imports ar_tag" do
+    html = render_component(&ar_tag/1, label: "标签", color: "primary", closable: true)
+    assert html =~ ~s(phx-hook="ArcoLiveTag")
+    assert html =~ "标签"
+    assert html =~ ~s(data-color="primary")
+  end
+
+  test "imports ar_tabs" do
+    html =
+      render_component(&ar_tabs/1,
+        id: "settings",
+        tab: [
+          %{
+            __slot__: :tab,
+            key: "general",
+            title: "General",
+            inner_block: fn _, _ -> "General settings" end
+          }
+        ]
+      )
+
+    assert html =~ ~s(phx-hook="ArcoLiveTabs")
+    assert html =~ "General settings"
+  end
+
+  test "imports ar_pagination" do
+    html = render_component(&ar_pagination/1, id: "results", total: 100, current: 2)
+
+    assert html =~ ~s(phx-hook="ArcoLivePagination")
+    assert html =~ ~s(aria-current="page")
+  end
+
   test "exposes prefixed component metadata" do
     components = ArcoLive.__components__()
 
@@ -153,5 +214,14 @@ defmodule ArcoLiveTest do
     assert components.ar_form == ArcoLive.Form.__components__().form
     assert components.ar_form_item == ArcoLive.Form.__components__().form_item
     assert components.ar_date_picker == ArcoLive.DatePicker.__components__().date_picker
+
+    assert components.ar_date_range_picker ==
+             ArcoLive.DateRangePicker.__components__().date_range_picker
+
+    assert components.ar_tree == ArcoLive.Tree.__components__().tree
+    assert components.ar_tree_select == ArcoLive.TreeSelect.__components__().tree_select
+    assert components.ar_tag == ArcoLive.Tag.__components__().tag
+    assert components.ar_tabs == ArcoLive.Tabs.__components__().tabs
+    assert components.ar_pagination == ArcoLive.Pagination.__components__().pagination
   end
 end

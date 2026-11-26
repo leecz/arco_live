@@ -69,6 +69,16 @@ describe("ArcoLiveSelect", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("uses the Chinese fallback placeholder in RTL", async () => {
+    mount();
+    hook.el.setAttribute("dir", "rtl");
+    hook.el.querySelector("[data-part=label-wrapper]").removeAttribute("data-placeholder");
+    hook.el.querySelector("[data-part=clear]").click();
+
+    await vi.waitFor(() => expect(submitted()).toBe(""));
+    expect(hook.el.querySelector("[data-part=label]").textContent).toBe("请选择");
+  });
+
   it("syncs disabled state after a server patch", () => {
     mount("json", true);
     const trigger = hook.el.querySelector("[data-part=trigger]");

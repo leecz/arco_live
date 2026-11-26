@@ -73,7 +73,43 @@
   inline-size: 100%;
 }
 
-.ar-storybook-date-picker-catalog {
+.ar-storybook-tree-catalog {
+  inline-size: min(100%, 420px);
+}
+
+.ar-storybook-tree-select-catalog {
+  inline-size: min(100%, 360px);
+}
+
+.ar-storybook-tag-catalog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ar-spacing-2);
+}
+
+.ar-storybook-date-picker-catalog,
+.ar-storybook-date-range-picker-catalog {
   inline-size: min(100%, 320px);
   padding-block: var(--ar-spacing-3);
+}
+
+.ar-storybook-date-range-picker-rtl .ar-date-picker-positioner {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.ar-storybook-tabs-catalog {
+  inline-size: min(100%, 720px);
+}
+
+.ar-storybook-tabs-overflow {
+  inline-size: min(100%, 360px);
+}
+
+.ar-storybook-pagination-catalog {
+  inline-size: 100%;
+  min-block-size: 224px;
+  padding: var(--ar-spacing-1);
+  overflow: visible;
 }

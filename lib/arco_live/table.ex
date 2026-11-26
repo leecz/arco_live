@@ -80,13 +80,13 @@ defmodule ArcoLive.Table do
   )
 
   attr(:scroll_label, :string,
-    default: "Scrollable table",
+    default: "可滚动表格",
     doc: "Accessible name for the keyboard-focusable scroll region."
   )
 
   attr(:loading, :boolean, default: false, doc: "Covers the table with a loading indicator.")
-  attr(:loading_text, :string, default: "Loading", doc: "Visible text in the loading indicator.")
-  attr(:empty_text, :string, default: "No data", doc: "Text shown when a row list is empty.")
+  attr(:loading_text, :string, default: "加载中", doc: "Visible text in the loading indicator.")
+  attr(:empty_text, :string, default: "暂无数据", doc: "Text shown when a row list is empty.")
 
   attr(:selection, :string,
     values: [nil | @table_selection_types],
@@ -110,7 +110,7 @@ defmodule ArcoLive.Table do
   )
 
   attr(:selection_label, :string,
-    default: "Select row",
+    default: "选择行",
     doc: "Accessible label prefix for each row selection control."
   )
 
@@ -131,7 +131,7 @@ defmodule ArcoLive.Table do
   )
 
   attr(:expand_label, :string,
-    default: "Toggle row details",
+    default: "切换行详情",
     doc: "Accessible label for the row disclosure button."
   )
 
@@ -240,10 +240,10 @@ defmodule ArcoLive.Table do
           <thead :if={@show_header}>
             <tr class="ar-table-tr">
               <th :if={@selection} scope="col" class="ar-table-th ar-table-operation">
-                <span class="ar-table-visually-hidden">Selection</span>
+                <span class="ar-table-visually-hidden">选择</span>
               </th>
               <th :if={@expandable?} scope="col" class="ar-table-th ar-table-operation">
-                <span class="ar-table-visually-hidden">Details</span>
+                <span class="ar-table-visually-hidden">详情</span>
               </th>
               <th
                 :for={col <- @columns}

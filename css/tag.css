@@ -1,0 +1,179 @@
+.ar-tag {
+  --ar-tag-height: 24px;
+  --ar-tag-accent: var(--ar-color-text-secondary);
+  --ar-tag-bg: var(--ar-color-fill);
+  --ar-tag-border-color: transparent;
+  --ar-tag-text: var(--ar-color-text);
+
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--ar-tag-height);
+  padding: 0 var(--ar-spacing-2);
+  gap: var(--ar-spacing-1);
+  border: 1px solid var(--ar-tag-border-color);
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-tag-bg);
+  color: var(--ar-tag-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-small);
+  font-weight: 500;
+  line-height: 1.5;
+  vertical-align: middle;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-size="small"] {
+    --ar-tag-height: 20px;
+  }
+
+  &[data-size="medium"] {
+    --ar-tag-height: 28px;
+    font-size: var(--ar-font-size-medium);
+  }
+
+  &[data-size="large"] {
+    --ar-tag-height: 32px;
+    font-size: var(--ar-font-size-medium);
+  }
+
+  &[data-bordered] {
+    --ar-tag-border-color: var(--ar-color-border);
+  }
+
+  &[data-checkable] {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &[data-checkable][data-checked="false"] {
+    --ar-tag-accent: var(--ar-color-text-secondary);
+    --ar-tag-bg: transparent;
+    --ar-tag-border-color: transparent;
+    --ar-tag-text: var(--ar-color-text-secondary);
+  }
+
+  &[data-checkable][data-checked="false"][data-bordered] {
+    --ar-tag-border-color: var(--ar-color-border);
+  }
+
+  &[data-custom-color][data-checked] {
+    --ar-tag-bg: var(--ar-tag-custom-color);
+    --ar-tag-border-color: var(--ar-tag-custom-color);
+    --ar-tag-text: var(--ar-color-white);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.ar-tag[data-color="primary"],
+.ar-tag[data-color="arcoblue"] {
+  --ar-tag-accent: var(--ar-color-primary);
+  --ar-tag-bg: var(--ar-color-primary-light-1);
+  --ar-tag-text: var(--ar-color-primary);
+}
+
+.ar-tag[data-color="success"],
+.ar-tag[data-color="green"] {
+  --ar-tag-accent: var(--ar-color-success);
+  --ar-tag-bg: var(--ar-color-success-light-1);
+  --ar-tag-text: var(--ar-color-success);
+}
+
+.ar-tag[data-color="warning"],
+.ar-tag[data-color="orange"] {
+  --ar-tag-accent: var(--ar-color-warning);
+  --ar-tag-bg: var(--ar-color-warning-light-1);
+  --ar-tag-text: var(--ar-color-warning);
+}
+
+.ar-tag[data-color="danger"],
+.ar-tag[data-color="red"] {
+  --ar-tag-accent: var(--ar-color-danger);
+  --ar-tag-bg: var(--ar-color-danger-light-1);
+  --ar-tag-text: var(--ar-color-danger);
+}
+
+.ar-tag[data-color="primary"][data-bordered],
+.ar-tag[data-color="arcoblue"][data-bordered],
+.ar-tag[data-color="success"][data-bordered],
+.ar-tag[data-color="green"][data-bordered],
+.ar-tag[data-color="warning"][data-bordered],
+.ar-tag[data-color="orange"][data-bordered],
+.ar-tag[data-color="danger"][data-bordered],
+.ar-tag[data-color="red"][data-bordered] {
+  --ar-tag-border-color: var(--ar-tag-accent);
+}
+
+.ar-tag[data-variant="outline"] {
+  --ar-tag-bg: transparent;
+  --ar-tag-border-color: var(--ar-tag-accent);
+  --ar-tag-text: var(--ar-tag-accent);
+}
+
+.ar-tag[data-variant="solid"] {
+  --ar-tag-bg: var(--ar-tag-accent);
+  --ar-tag-border-color: var(--ar-tag-accent);
+  --ar-tag-text: var(--ar-color-white);
+}
+
+.ar-tag-content {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-tag-icon,
+.ar-tag-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+
+  .ar-icon {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+}
+
+.ar-tag-close {
+  min-inline-size: 20px;
+  min-block-size: 20px;
+  margin-inline-end: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ar-color-fill-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}

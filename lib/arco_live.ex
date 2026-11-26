@@ -55,6 +55,24 @@ defmodule ArcoLive do
   @doc "Renders a date picker with `<.ar_date_picker>`."
   def ar_date_picker(assigns), do: ArcoLive.DatePicker.date_picker(assigns)
 
+  @doc "Renders a date range picker with `<.ar_date_range_picker>`."
+  def ar_date_range_picker(assigns), do: ArcoLive.DateRangePicker.date_range_picker(assigns)
+
+  @doc "Renders a tree with `<.ar_tree>`."
+  def ar_tree(assigns), do: ArcoLive.Tree.tree(assigns)
+
+  @doc "Renders a tree select with `<.ar_tree_select>`."
+  def ar_tree_select(assigns), do: ArcoLive.TreeSelect.tree_select(assigns)
+
+  @doc "Renders a tag with `<.ar_tag>`."
+  def ar_tag(assigns), do: ArcoLive.Tag.tag(assigns)
+
+  @doc "Renders tabs with `<.ar_tabs>`."
+  def ar_tabs(assigns), do: ArcoLive.Tabs.tabs(assigns)
+
+  @doc "Renders pagination with `<.ar_pagination>`."
+  def ar_pagination(assigns), do: ArcoLive.Pagination.pagination(assigns)
+
   @doc false
   def __components__ do
     %{
@@ -73,7 +91,13 @@ defmodule ArcoLive do
       ar_slider: ArcoLive.Slider.__components__().slider,
       ar_form: ArcoLive.Form.__components__().form,
       ar_form_item: ArcoLive.Form.__components__().form_item,
-      ar_date_picker: ArcoLive.DatePicker.__components__().date_picker
+      ar_date_picker: ArcoLive.DatePicker.__components__().date_picker,
+      ar_date_range_picker: ArcoLive.DateRangePicker.__components__().date_range_picker,
+      ar_tree: ArcoLive.Tree.__components__().tree,
+      ar_tree_select: ArcoLive.TreeSelect.__components__().tree_select,
+      ar_tag: ArcoLive.Tag.__components__().tag,
+      ar_tabs: ArcoLive.Tabs.__components__().tabs,
+      ar_pagination: ArcoLive.Pagination.__components__().pagination
     }
   end
 
@@ -96,7 +120,13 @@ defmodule ArcoLive do
           ar_slider: 1,
           ar_form: 1,
           ar_form_item: 1,
-          ar_date_picker: 1
+          ar_date_picker: 1,
+          ar_date_range_picker: 1,
+          ar_tree: 1,
+          ar_tree_select: 1,
+          ar_tag: 1,
+          ar_tabs: 1,
+          ar_pagination: 1
         ]
     end
   end

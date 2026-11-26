@@ -19,12 +19,28 @@ defmodule ArcoLive.DatePickerTest do
     assert html =~ ~s(type="date")
     assert html =~ ~s(value="2024-06-15")
     assert html =~ ~s(data-value="2024-06-15")
+    assert html =~ ~s(data-locale="zh-CN")
+    assert html =~ ~r/data-part="month-label"[^>]*>2024年6月</
     assert html =~ ~s(phx-hook="ArcoLiveDatePicker")
     assert html =~ ~s(aria-expanded="false")
     assert html =~ ~r/hidden data-part="positioner"/
     assert Enum.count(Regex.scan(~r/data-part="day"/, html)) == 42
     assert Enum.count(Regex.scan(~r/data-selected/, html)) == 1
     assert html =~ ~s(aria-label="2024-06-15")
+  end
+
+  test "allows an explicit locale without deriving it from direction" do
+    html =
+      render_component(&DatePicker.date_picker/1,
+        id: "date",
+        value: ~D[2024-06-15],
+        locale: "en-US",
+        dir: "rtl"
+      )
+
+    assert html =~ ~s(data-locale="en-US")
+    assert html =~ ~r/data-part="month-label"[^>]*>June 2024</
+    assert html =~ ~r/data-part="weekday">Mon</
   end
 
   test "renders sizes, statuses, and custom week start" do
@@ -39,7 +55,8 @@ defmodule ArcoLive.DatePickerTest do
     end
 
     html = render_component(&DatePicker.date_picker/1, id: "date", start_of_week: 0)
-    assert html =~ ~r/data-part="weekday">Sun</
+    assert html =~ ~r/data-part="weekday">周日</
+    assert html =~ "请选择日期"
     assert html =~ ~s(data-start-of-week="0")
   end
 
@@ -91,7 +108,11 @@ defmodule ArcoLive.DatePickerTest do
         on_change: "date-changed"
       )
 
-    assert html =~ ~s(aria-label="Clear date")
+    assert html =~ ~s(aria-label="清除日期")
+    assert html =~ ~s(aria-label="选择日期")
+    assert html =~ ~s(aria-label="上一月")
+    assert html =~ ~s(aria-label="下一月")
+    assert html =~ ~s(data-locale="zh-CN")
     refute html =~ ~r/data-part="clear"[^>]*hidden/
     refute html =~ ~r/data-part="positioner"[^>]*hidden/
     assert html =~ ~s(class="ar-date-picker custom-date")

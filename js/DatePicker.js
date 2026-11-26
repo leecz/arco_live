@@ -56,6 +56,12 @@ function normalizeValue(value, mode, weekStart) {
   return value;
 }
 
+function parseRange(value) {
+  const dates = (value || "").split(",").map(parseDate);
+  if (dates.length !== 2 || !dates[0] || !dates[1]) return [];
+  return toISO(dates[0]) <= toISO(dates[1]) ? dates : [dates[1], dates[0]];
+}
+
 function weekLabel(value) {
   const date = new Date(Date.UTC(value.year, value.month - 1, value.day));
   const weekday = (date.getUTCDay() + 6) % 7;
@@ -81,11 +87,13 @@ function today() {
 
 class DatePicker extends Component {
   init() {
-    this.value = normalizeValue(parseDate(this.el.dataset.value), this.mode(), this.weekStart());
+    this.value = this.parseValue();
+    this.committedValue = this.rangeMode() ? [...this.value] : this.value;
     this.serverValue = this.el.dataset.value || "";
-    this.month = monthOf(this.value || today());
-    this.active = this.value || today();
+    this.active = this.focusDate() || today();
+    this.month = monthOf(this.active);
     this.open = false;
+    this.hoverDate = null;
 
     this.listen(this.el, "click", (event) => {
       const clear = event.target.closest("[data-part='clear']");
@@ -100,6 +108,13 @@ class DatePicker extends Component {
       if (trigger && this.el.contains(trigger) && !trigger.disabled) {
         event.preventDefault();
         this.setOpen(!this.open);
+        return;
+      }
+
+      const confirm = event.target.closest("[data-part='confirm']");
+      if (confirm && this.el.contains(confirm) && !confirm.disabled) {
+        event.preventDefault();
+        this.confirmRange();
         return;
       }
 
@@ -121,6 +136,7 @@ class DatePicker extends Component {
       if (cell && this.el.contains(cell) && !cell.disabled) this.selectDate(cell.dataset.date);
     });
 
+    this.listen(this.el, "mouseover", (event) => this.onDayHover(event));
     this.listen(this.el, "keydown", (event) => this.onKeydown(event));
     this.listen(document, "click", (event) => {
       if (this.open && !this.el.contains(event.target)) this.setOpen(false);
@@ -136,10 +152,12 @@ class DatePicker extends Component {
     this.syncDisabled();
 
     if (value !== this.serverValue) {
-      this.value = normalizeValue(parseDate(value), this.mode(), this.weekStart());
-      this.month = monthOf(this.value || today());
-      this.active = this.value || today();
+      this.value = this.parseValue();
+      this.committedValue = this.rangeMode() ? [...this.value] : this.value;
+      this.active = this.focusDate() || today();
+      this.month = monthOf(this.active);
       this.serverValue = value;
+      this.hoverDate = null;
     }
 
     this.render();
@@ -149,12 +167,26 @@ class DatePicker extends Component {
     return this.el.dataset.mode || "date";
   }
 
+  rangeMode() {
+    return this.mode() === "range";
+  }
+
+  parseValue() {
+    const value = this.el.dataset.value || "";
+    if (this.rangeMode()) return parseRange(value);
+    return normalizeValue(parseDate(value), this.mode(), this.weekStart());
+  }
+
+  focusDate() {
+    return this.rangeMode() ? this.value[0] || null : this.value;
+  }
+
   weekStart() {
     return Number(this.el.dataset.startOfWeek || 0);
   }
 
   calendarMode() {
-    return ["date", "week"].includes(this.mode());
+    return ["date", "range", "week"].includes(this.mode());
   }
 
   syncDisabled() {
@@ -171,23 +203,43 @@ class DatePicker extends Component {
     return (min && date < min) || (max && date > max);
   }
 
+  onDayHover(event) {
+    if (!this.rangeMode() || !this.open || this.value.length !== 1) return;
+    const cell = event.target.closest("[data-part='day']");
+    if (!cell || !this.el.contains(cell)) return;
+
+    const date = parseDate(cell.dataset.date);
+    if (!date) return;
+    const hoverDate = this.disabledDate(date) ? null : date;
+    const current = this.hoverDate && toISO(this.hoverDate);
+    const next = hoverDate && toISO(hoverDate);
+    if (current === next) return;
+
+    this.hoverDate = hoverDate;
+    this.renderDays();
+  }
+
   setOpen(open) {
     this.open = open;
+    this.hoverDate = null;
+    if (this.rangeMode()) this.value = [...this.committedValue];
     const positioner = this.el.querySelector("[data-part='positioner']");
     const trigger = this.el.querySelector("[data-part='trigger']");
     if (positioner) positioner.hidden = !open;
     trigger?.setAttribute("aria-expanded", String(open));
 
     if (open) {
-      if (this.value) {
-        this.month = monthOf(this.value);
-        this.active = this.value;
+      const focusDate = this.focusDate();
+      if (focusDate) {
+        this.month = monthOf(focusDate);
+        this.active = focusDate;
       }
       this.render();
     }
   }
 
   navigate(amount) {
+    this.hoverDate = null;
     this.month = this.shiftPanel(this.month, amount);
     this.active = { ...this.month, day: 1 };
     this.render();
@@ -205,44 +257,102 @@ class DatePicker extends Component {
     const selected = normalizeValue(date, this.mode(), this.weekStart());
     if (this.disabledDate(selected)) return;
 
-    this.value = selected;
-    this.month = monthOf(selected);
+    if (!this.rangeMode()) this.month = monthOf(selected);
     this.active = selected;
+
+    if (this.rangeMode()) {
+      if (this.value.length === 1) {
+        const start = this.value[0];
+        const range = toISO(selected) < toISO(start) ? [selected, start] : [start, selected];
+        this.setDraftRange(range);
+      } else {
+        this.setDraftRange([selected]);
+      }
+      return;
+    }
+
     this.setValue(selected, true);
     this.setOpen(false);
     this.el.querySelector("[data-part='trigger']")?.focus({ preventScroll: true });
   }
 
-  setValue(value, emit = false) {
+  setDraftRange(value) {
     this.value = value;
-    const input = this.el.querySelector("[data-part='input']");
-    const iso = value ? toISO(value) : "";
-    if (input) input.value = iso;
+    this.hoverDate = null;
+    this.render();
+  }
+
+  confirmRange() {
+    if (!this.rangeMode() || this.value.length !== 2) return;
+    this.setValue([...this.value], true);
+    this.setOpen(false);
+    this.el.querySelector("[data-part='trigger']")?.focus({ preventScroll: true });
+  }
+
+  setValue(value, emit = false) {
+    const range = this.rangeMode();
+    this.value = range ? value || [] : value;
+    if (range) this.committedValue = [...this.value];
+    this.hoverDate = null;
+    const input = this.el.querySelector(range ? "[data-part='range-end']" : "[data-part='input']");
+    const iso = !range && value ? toISO(value) : "";
+    if (!range && input) input.value = iso;
     this.render();
 
     if (emit) {
       input?.dispatchEvent(new Event("change", { bubbles: true }));
       const event = this.el.dataset.onChange;
-      if (event) this.hook.pushEvent(event, { value: iso || null });
+      const payload = range
+        ? this.value.length === 2 ? this.value.map(toISO) : null
+        : iso || null;
+      if (event) this.hook.pushEvent(event, { value: payload });
     }
   }
 
   render() {
-    const input = this.el.querySelector("[data-part='input']");
-    if (input) {
-      input.value = this.value ? toISO(this.value) : "";
-      input.min = this.el.dataset.min || "";
-      input.max = this.el.dataset.max || "";
+    if (this.rangeMode()) {
+      const startInput = this.el.querySelector("[data-part='range-start']");
+      const endInput = this.el.querySelector("[data-part='range-end']");
+      for (const [input, date] of [[startInput, this.committedValue[0]], [endInput, this.committedValue[1]]]) {
+        if (!input) continue;
+        input.value = date ? toISO(date) : "";
+        input.min = this.el.dataset.min || "";
+        input.max = this.el.dataset.max || "";
+      }
+      this.el.toggleAttribute("data-selecting-range", this.value.length === 1);
+    } else {
+      const input = this.el.querySelector("[data-part='input']");
+      if (input) {
+        input.value = this.value ? toISO(this.value) : "";
+        input.min = this.el.dataset.min || "";
+        input.max = this.el.dataset.max || "";
+      }
+      this.el.removeAttribute("data-selecting-range");
     }
 
-    const value = this.el.querySelector("[data-part='value']");
-    if (value) {
-      value.textContent = displayValue(this.value, this.mode()) || this.el.dataset.placeholder;
-      value.dataset.placeholderActive = String(!this.value);
+    if (this.rangeMode()) {
+      for (const [part, date] of [["start", this.committedValue[0]], ["end", this.committedValue[1]]]) {
+        const rangeValue = this.el.querySelector(`[data-part='range-value-${part}']`);
+        if (!rangeValue) continue;
+        rangeValue.textContent = date ? toISO(date) : rangeValue.dataset.placeholder;
+        rangeValue.dataset.placeholderActive = String(!date);
+      }
+    } else {
+      const value = this.el.querySelector("[data-part='value']");
+      if (value) {
+        value.textContent = displayValue(this.value, this.mode()) || this.el.dataset.placeholder;
+        value.dataset.placeholderActive = String(!this.value);
+      }
     }
 
     const clear = this.el.querySelector("[data-part='clear']");
-    if (clear) clear.hidden = !this.value;
+    if (clear) clear.hidden = this.rangeMode() ? this.committedValue.length === 0 : !this.value;
+
+    const confirm = this.el.querySelector("[data-part='confirm']");
+    if (confirm) {
+      const disabled = this.el.dataset.disabled === "" || this.el.dataset.disabled === "true";
+      confirm.disabled = disabled || this.value.length !== 2;
+    }
 
     this.renderLabel();
     this.renderWeekdays();
@@ -251,29 +361,32 @@ class DatePicker extends Component {
   }
 
   renderLabel() {
-    const locale = this.el.dataset.locale || "en-US";
-    const label = this.el.querySelector("[data-part='month-label']");
-    if (!label) return;
+    const locale = this.el.dataset.locale || "zh-CN";
+    const labels = this.el.querySelectorAll("[data-part='month-label']");
+    if (labels.length === 0) return;
 
-    if (this.calendarMode()) {
-      label.textContent = new Intl.DateTimeFormat(locale, {
-        year: "numeric",
-        month: "long",
-        timeZone: "UTC",
-      }).format(new Date(Date.UTC(this.month.year, this.month.month - 1, 1)));
-    } else if (this.mode() === "year") {
-      const start = Math.floor(this.month.year / 10) * 10;
-      label.textContent = `${start} - ${start + 9}`;
-    } else {
-      label.textContent = new Intl.DateTimeFormat(locale, {
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(Date.UTC(this.month.year, 0, 1)));
-    }
+    labels.forEach((label, index) => {
+      const month = monthOf(addMonths({ ...this.month, day: 1 }, index));
+      if (this.calendarMode()) {
+        label.textContent = new Intl.DateTimeFormat(locale, {
+          year: "numeric",
+          month: "long",
+          timeZone: "UTC",
+        }).format(new Date(Date.UTC(month.year, month.month - 1, 1)));
+      } else if (this.mode() === "year") {
+        const start = Math.floor(this.month.year / 10) * 10;
+        label.textContent = `${start} - ${start + 9}`;
+      } else {
+        label.textContent = new Intl.DateTimeFormat(locale, {
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(new Date(Date.UTC(this.month.year, 0, 1)));
+      }
+    });
   }
 
   renderWeekdays() {
-    const locale = this.el.dataset.locale || "en-US";
+    const locale = this.el.dataset.locale || "zh-CN";
     const startOfWeek = this.weekStart();
     const weekdays = this.el.querySelector(".ar-date-picker-weekdays");
     if (weekdays) weekdays.hidden = !this.calendarMode();
@@ -285,35 +398,64 @@ class DatePicker extends Component {
   }
 
   renderDays() {
-    const first = { ...this.month, day: 1 };
-    const firstWeekday = new Date(Date.UTC(first.year, first.month - 1, 1)).getUTCDay();
-    const start = addDays(first, -((firstWeekday - this.weekStart() + 7) % 7));
     const currentISO = toISO(today());
-    const selectedISO = this.value ? toISO(this.value) : null;
+    const range = this.rangeMode();
+    const selectedISO = !range && this.value ? toISO(this.value) : null;
+    const rangeStart = range && this.value[0] ? toISO(this.value[0]) : null;
+    const rangeEnd = range && this.value[1] ? toISO(this.value[1]) : null;
+    const rangePreviewEnd = rangeEnd || rangeStart;
+    const hoverEnd = range && this.value.length === 1 && this.hoverDate ? toISO(this.hoverDate) : null;
+    const hoverStart = hoverEnd && hoverEnd < rangeStart ? hoverEnd : rangeStart;
+    const hoverRangeEnd = hoverEnd && hoverEnd < rangeStart ? rangeStart : hoverEnd;
     const activeISO = toISO(this.active);
     const selectedWeekEnd = this.mode() === "week" && this.value ? toISO(addDays(this.value, 6)) : null;
 
-    this.el.querySelectorAll("[data-part='day']").forEach((button, index) => {
-      const date = addDays(start, index);
-      const iso = toISO(date);
-      const outside = date.month !== this.month.month || date.year !== this.month.year;
-      const selected = this.mode() === "week"
-        ? selectedISO && iso >= selectedISO && iso <= selectedWeekEnd
-        : iso === selectedISO;
-      const isToday = iso === currentISO;
-      const disabled = this.disabledDate(date);
+    this.el.querySelectorAll("[data-part='days']").forEach((panel, panelIndex) => {
+      const first = monthOf(addMonths({ ...this.month, day: 1 }, panelIndex));
+      const firstWeekday = new Date(Date.UTC(first.year, first.month - 1, 1)).getUTCDay();
+      const start = addDays({ ...first, day: 1 }, -((firstWeekday - this.weekStart() + 7) % 7));
 
-      button.textContent = String(date.day);
-      button.dataset.date = iso;
-      button.toggleAttribute("data-outside", outside);
-      button.toggleAttribute("data-selected", Boolean(selected));
-      button.toggleAttribute("data-today", isToday);
-      button.disabled = disabled;
-      button.tabIndex = iso === activeISO && !disabled ? 0 : -1;
-      button.setAttribute("aria-label", iso);
-      button.setAttribute("aria-pressed", String(Boolean(selected)));
-      if (isToday) button.setAttribute("aria-current", "date");
-      else button.removeAttribute("aria-current");
+      panel.querySelectorAll("[data-part='day']").forEach((button, index) => {
+        const date = addDays(start, index);
+        const iso = toISO(date);
+        const outside = date.month !== first.month || date.year !== first.year;
+        const inRange = Boolean(rangeStart && iso >= rangeStart && iso <= rangePreviewEnd);
+        const hoverInRange = Boolean(
+          hoverStart && hoverRangeEnd && iso >= hoverStart && iso <= hoverRangeEnd
+        );
+        const selected = range
+          ? iso === rangeStart || iso === rangeEnd
+          : this.mode() === "week"
+            ? selectedISO && iso >= selectedISO && iso <= selectedWeekEnd
+            : iso === selectedISO;
+        const isToday = iso === currentISO;
+        const disabled = this.disabledDate(date);
+        let dayValue = button.querySelector(".ar-date-picker-day-value");
+
+        if (!dayValue) {
+          dayValue = document.createElement("span");
+          dayValue.className = "ar-date-picker-day-value";
+          button.replaceChildren(dayValue);
+        }
+
+        dayValue.textContent = String(date.day);
+        button.dataset.date = iso;
+        button.toggleAttribute("data-outside", outside);
+        button.toggleAttribute("data-selected", Boolean(selected));
+        button.toggleAttribute("data-in-range", inRange);
+        button.toggleAttribute("data-hover-in-range", hoverInRange);
+        button.toggleAttribute("data-hover-range-start", hoverInRange && iso === hoverStart);
+        button.toggleAttribute("data-hover-range-end", hoverInRange && iso === hoverRangeEnd);
+        button.toggleAttribute("data-range-start", iso === rangeStart);
+        button.toggleAttribute("data-range-end", iso === rangeEnd);
+        button.toggleAttribute("data-today", isToday);
+        button.disabled = disabled;
+        button.tabIndex = iso === activeISO && !disabled ? 0 : -1;
+        button.setAttribute("aria-label", iso);
+        button.setAttribute("aria-pressed", String(Boolean(selected || inRange)));
+        if (isToday) button.setAttribute("aria-current", "date");
+        else button.removeAttribute("aria-current");
+      });
     });
   }
 
@@ -321,7 +463,7 @@ class DatePicker extends Component {
     const container = this.el.querySelector("[data-part='periods']");
     if (!container) return;
 
-    const locale = this.el.dataset.locale || "en-US";
+    const locale = this.el.dataset.locale || "zh-CN";
     const selectedISO = this.value ? toISO(this.value) : null;
     const activeISO = toISO(this.active);
     const decade = Math.floor(this.month.year / 10) * 10;

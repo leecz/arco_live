@@ -141,7 +141,7 @@ defmodule ArcoLive.InputTest do
 
     assert html =~ ~s(phx-hook="ArcoLiveInput")
     assert html =~ ~s(data-clear-local)
-    assert html =~ ~s(aria-label="Clear input")
+    assert html =~ ~s(aria-label="清除输入")
     assert html =~ ~s(data-input-clear)
     refute html =~ ~r/<button[^>]*data-input-clear[^>]*hidden/
 
@@ -183,7 +183,7 @@ defmodule ArcoLive.InputTest do
     html = render_component(&Input.input/1, name: "password", type: "password")
 
     assert html =~ ~s(type="password")
-    assert html =~ ~s(aria-label="Show password")
+    assert html =~ ~s(aria-label="显示密码")
     assert html =~ ~s(aria-pressed="false")
     assert html =~ ~s(data-input-password-toggle)
     assert html =~ ~s(data-password-visible="false")
@@ -192,11 +192,12 @@ defmodule ArcoLive.InputTest do
       render_component(&Input.input/1,
         name: "password",
         type: "password",
-        visibility: true
+        visibility: true,
+        dir: "rtl"
       )
 
     assert visible =~ ~s(type="text")
-    assert visible =~ ~s(aria-label="Hide password")
+    assert visible =~ ~s(aria-label="隐藏密码")
     assert visible =~ ~s(aria-pressed="true")
     assert visible =~ ~s(data-password-visible="true")
   end

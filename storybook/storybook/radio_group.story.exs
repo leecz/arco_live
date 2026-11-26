@@ -46,6 +46,22 @@ defmodule ArcoLive.Storybook.RadioGroup do
           end
       },
       %Variation{
+        id: :long_button_labels,
+        description: "长标签保持单行，空间不足时整个分组可横向滚动",
+        attributes: %{
+          name: "long_button_labels",
+          label: "Single-line labels",
+          options: [
+            %{label: "Beijing", value: "beijing"},
+            %{label: "Shanghai", value: "shanghai"},
+            %{label: "Guangzhou", value: "guangzhou"},
+            %{label: "Shenzhen", value: "shenzhen"}
+          ],
+          value: "shanghai",
+          variant: "button"
+        }
+      },
+      %Variation{
         id: :disabled_option,
         attributes: %{
           name: "disabled_option",
@@ -53,7 +69,7 @@ defmodule ArcoLive.Storybook.RadioGroup do
           options: [
             %{label: "Available", value: "available"},
             %{label: "Unavailable", value: "unavailable", disabled: true},
-            %{label: "With description", value: "description", description: "More information"}
+            %{label: "Another option", value: "another"}
           ],
           value: "available"
         }

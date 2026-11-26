@@ -1,0 +1,215 @@
+.ar-pagination {
+  --ar-pagination-height: var(--ar-control-height-medium);
+  --ar-pagination-font-size: var(--ar-font-size-medium);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--ar-spacing-2);
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-pagination-font-size);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[data-size="mini"] {
+    --ar-pagination-height: var(--ar-control-height-mini);
+    --ar-pagination-font-size: var(--ar-font-size-small);
+  }
+
+  &[data-size="small"] {
+    --ar-pagination-height: var(--ar-control-height-small);
+  }
+
+  &[data-size="large"] {
+    --ar-pagination-height: var(--ar-control-height-large);
+  }
+}
+
+.ar-pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: var(--ar-spacing-2);
+  list-style: none;
+
+  > li {
+    display: inline-flex;
+    margin: 0;
+  }
+}
+
+.ar-pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--ar-pagination-height);
+  min-block-size: var(--ar-pagination-height);
+  padding: 0 var(--ar-spacing-1);
+  border: 0;
+  border-radius: var(--ar-radius-small);
+  background: transparent;
+  color: var(--ar-color-text-secondary);
+  font: inherit;
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  .ar-icon {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+
+  &:hover:not(:disabled):not([data-active]) {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-text-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 2px;
+  }
+
+  &[data-active] {
+    background: var(--ar-color-primary-light-1);
+    color: var(--ar-color-primary);
+  }
+
+  &:disabled {
+    background: transparent;
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+  }
+
+  &[data-active]:disabled {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-primary-light-3);
+  }
+}
+
+.ar-pagination-previous:hover:not(:disabled),
+.ar-pagination-next:hover:not(:disabled) {
+  color: var(--ar-color-primary);
+}
+
+.ar-pagination-more .ar-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ar-pagination-total {
+  margin-inline-end: var(--ar-spacing-2);
+  line-height: var(--ar-pagination-height);
+  white-space: nowrap;
+}
+
+.ar-pagination-size {
+  display: inline-flex;
+  margin-inline-start: var(--ar-spacing-2);
+}
+
+.ar-pagination-size .ar-select {
+  inline-size: auto;
+  flex: none;
+}
+
+.ar-pagination-size .ar-select-trigger {
+  min-inline-size: 96px;
+}
+
+.ar-pagination-size .ar-select-value {
+  flex: none;
+  overflow: visible;
+}
+
+.ar-pagination-size .ar-select-content {
+  min-inline-size: max-content;
+}
+
+.ar-pagination-size .ar-select-option {
+  white-space: nowrap;
+}
+
+.ar-pagination-jumper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-spacing-2);
+  color: var(--ar-color-text-secondary);
+  white-space: nowrap;
+}
+
+.ar-pagination-jumper-input {
+  inline-size: 40px;
+  min-block-size: var(--ar-pagination-height);
+  padding: 0 var(--ar-spacing-1);
+  border: 1px solid transparent;
+  border-radius: var(--ar-control-radius);
+  background: var(--ar-input-bg);
+  color: var(--ar-color-text);
+  font: inherit;
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    background: var(--ar-input-bg-hover);
+  }
+
+  &:focus-visible {
+    border-color: var(--ar-color-primary);
+    background: var(--ar-input-bg-focus);
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background: var(--ar-input-bg-disabled);
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+  }
+}
+
+.ar-pagination-simple-pager {
+  margin-inline: var(--ar-spacing-1);
+}
+
+.ar-pagination-simple-pager .ar-pagination-jumper {
+  color: var(--ar-color-text);
+}
+
+.ar-pagination-simple-pager .ar-pagination-jumper-input {
+  inline-size: 40px;
+}
+
+.ar-pagination-jumper-separator {
+  color: var(--ar-color-text-placeholder);
+}
+
+.ar-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-pagination-item {
+    transition: none;
+  }
+}

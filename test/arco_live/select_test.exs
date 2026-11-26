@@ -21,7 +21,7 @@ defmodule ArcoLive.SelectTest do
     assert html =~ ~s(name="country")
     assert html =~ ~s(id="country-trigger")
     assert html =~ ~r/<div[^>]*data-part="positioner"[^>]*hidden/
-    assert html =~ "Select an option"
+    assert html =~ "请选择"
     assert html =~ "us"
     assert html =~ "ca"
   end
@@ -158,7 +158,7 @@ defmodule ArcoLive.SelectTest do
       )
 
     refute selected =~ ~r/<button[^>]*hidden[^>]*data-part="clear"/
-    assert selected =~ ~s(aria-label="Clear selection")
+    assert selected =~ ~s(aria-label="清除选择")
 
     disabled =
       render_component(&Select.select/1,
@@ -205,6 +205,8 @@ defmodule ArcoLive.SelectTest do
     assert html =~ ~s(class="ar-select country-select")
     assert html =~ "margin:0"
     assert html =~ ~s(dir="rtl")
+    assert html =~ "请选择"
+    assert html =~ "暂无选项"
     assert html =~ ~s(data-on-value-change="country-changed")
   end
 

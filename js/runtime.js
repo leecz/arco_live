@@ -6,6 +6,11 @@ import ArcoLiveSelect from "./Select.js";
 import ArcoLiveSwitch from "./Switch.js";
 import ArcoLiveSlider from "./Slider.js";
 import ArcoLiveDatePicker from "./DatePicker.js";
+import ArcoLiveTree from "./Tree.js";
+import ArcoLiveTreeSelect from "./TreeSelect.js";
+import ArcoLiveTag from "./Tag.js";
+import ArcoLiveTabs from "./Tabs.js";
+import ArcoLivePagination from "./Pagination.js";
 
 const Hooks = {
   ArcoLiveButton,
@@ -16,6 +21,11 @@ const Hooks = {
   ArcoLiveSwitch,
   ArcoLiveSlider,
   ArcoLiveDatePicker,
+  ArcoLiveTree,
+  ArcoLiveTreeSelect,
+  ArcoLiveTag,
+  ArcoLiveTabs,
+  ArcoLivePagination,
 };
 
 export default { Hooks };

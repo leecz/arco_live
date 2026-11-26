@@ -51,15 +51,6 @@ defmodule ArcoLive.Storybook.Radio do
         ]
       },
       %Variation{
-        id: :description,
-        attributes: %{
-          name: "description",
-          value: "enabled",
-          label: "Enable comments",
-          description: "Allow other people to reply to your posts"
-        }
-      },
-      %Variation{
         id: :required,
         attributes: %{
           name: "required",
@@ -101,7 +92,6 @@ defmodule ArcoLive.Storybook.Radio do
           name: "rtl",
           value: "accepted",
           label: "أوافق",
-          description: "اقرأ قبل المتابعة",
           dir: "rtl"
         }
       }

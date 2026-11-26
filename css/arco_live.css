@@ -15,3 +15,8 @@
 @import "./slider.css" layer(arco.components);
 @import "./form.css" layer(arco.components);
 @import "./date_picker.css" layer(arco.components);
+@import "./tree.css" layer(arco.components);
+@import "./tree_select.css" layer(arco.components);
+@import "./tag.css" layer(arco.components);
+@import "./tabs.css" layer(arco.components);
+@import "./pagination.css" layer(arco.components);

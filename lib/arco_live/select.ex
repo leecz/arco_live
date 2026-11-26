@@ -46,7 +46,7 @@ defmodule ArcoLive.Select do
   attr(:label, :string, default: nil, doc: "Visible label associated with the trigger button.")
 
   attr(:placeholder, :string,
-    default: "Select an option",
+    default: "请选择",
     doc: "Text shown when no value is selected."
   )
 
@@ -90,12 +90,12 @@ defmodule ArcoLive.Select do
   )
 
   attr(:clear_label, :string,
-    default: "Clear selection",
+    default: "清除选择",
     doc: "Accessible label for the clear button."
   )
 
   attr(:empty_text, :string,
-    default: "No options",
+    default: "暂无选项",
     doc: "Text shown when the option list is empty."
   )
 
