@@ -1,0 +1,114 @@
+.ar-dropdown {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  > .ar-button {
+    gap: var(--ar-spacing-2);
+  }
+}
+
+.ar-dropdown-trigger-icon,
+.ar-dropdown-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ar-color-text-secondary);
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-dropdown-trigger-label {
+  min-inline-size: 0;
+}
+
+.ar-dropdown-arrow {
+  margin-inline-start: var(--ar-spacing-1);
+  transition: rotate 0.2s ease;
+}
+
+.ar-dropdown[data-state="open"] .ar-dropdown-arrow {
+  rotate: 180deg;
+}
+
+.ar-dropdown-positioner {
+  position: absolute;
+  z-index: 1000;
+  inline-size: max-content;
+  min-inline-size: 160px;
+  max-inline-size: min(280px, calc(100vw - 16px));
+  overflow: visible;
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-medium);
+  background: var(--ar-color-background);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[data-placement="bl"],
+  &[data-placement="bottom"],
+  &[data-placement="br"] {
+    inset-block-start: calc(100% + 4px);
+  }
+
+  &[data-placement="tl"],
+  &[data-placement="top"],
+  &[data-placement="tr"] {
+    inset-block-end: calc(100% + 4px);
+  }
+
+  &[data-placement="bl"],
+  &[data-placement="tl"] {
+    inset-inline-start: 0;
+  }
+
+  &[data-placement="br"],
+  &[data-placement="tr"] {
+    inset-inline-end: 0;
+  }
+
+  &[data-placement="bottom"],
+  &[data-placement="top"] {
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  > .ar-menu {
+    inline-size: 100%;
+  }
+
+  .ar-menu-list {
+    max-block-size: 320px;
+    padding: var(--ar-spacing-1);
+    gap: var(--ar-spacing-1);
+    overflow-y: auto;
+  }
+
+  .ar-menu-item {
+    min-block-size: 32px;
+    padding-inline: var(--ar-spacing-3);
+  }
+}
+
+.ar-dropdown-footer {
+  padding: var(--ar-spacing-2);
+  border-block-start: 1px solid var(--ar-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-dropdown-arrow {
+    transition: none;
+  }
+}

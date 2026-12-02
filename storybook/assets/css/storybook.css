@@ -113,3 +113,24 @@
   padding: var(--ar-spacing-1);
   overflow: visible;
 }
+
+.ar-storybook-menu-catalog {
+  inline-size: min(100%, 280px);
+  padding-block: var(--ar-spacing-2);
+}
+
+.ar-storybook-menu-catalog:has(.ar-menu[data-mode="horizontal"]) {
+  inline-size: 100%;
+}
+
+.ar-storybook-breadcrumb-catalog {
+  inline-size: 100%;
+  padding-block: var(--ar-spacing-3);
+  overflow: visible;
+}
+
+.ar-storybook-dropdown-catalog {
+  inline-size: 100%;
+  padding-block: var(--ar-spacing-2);
+  overflow: visible;
+}

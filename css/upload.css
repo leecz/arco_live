@@ -1,0 +1,405 @@
+.ar-upload {
+  display: block;
+  max-inline-size: 100%;
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+  line-height: 1.5;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-list-type="picture-card"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--ar-spacing-2);
+  }
+
+  &[data-drag="true"] {
+    inline-size: 100%;
+  }
+}
+
+.ar-upload-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ar-upload-trigger {
+  max-inline-size: 100%;
+}
+
+.ar-upload-input:focus-visible + .ar-button,
+.ar-upload-input:focus-visible + .ar-upload-dropzone,
+.ar-upload-input:focus-visible + .ar-upload-card {
+  outline: 2px solid var(--ar-color-primary);
+  outline-offset: 2px;
+}
+
+.ar-upload-tip {
+  margin-block-start: var(--ar-spacing-1);
+  color: var(--ar-color-text-placeholder);
+  font-size: var(--ar-font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.ar-upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 160px;
+  padding: 32px 20px;
+  border: 1px dashed var(--ar-color-border);
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-fill-disabled);
+  color: var(--ar-color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+
+  > .ar-icon {
+    margin-block-end: var(--ar-spacing-4);
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  &:hover:not(:disabled),
+  .ar-upload[data-dragging="true"] & {
+    border-color: var(--ar-color-primary);
+    background: var(--ar-color-primary-light-1);
+    color: var(--ar-color-primary);
+  }
+
+  &:disabled,
+  .ar-upload-card:disabled {
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+.ar-upload-drag-label {
+  color: var(--ar-color-text);
+}
+
+.ar-upload-dropzone-tip {
+  margin-block-start: var(--ar-spacing-1);
+  color: var(--ar-color-text-placeholder);
+  font-size: var(--ar-font-size-small);
+}
+
+.ar-upload-card {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 80px;
+  block-size: 80px;
+  padding: 0;
+  border: 1px dashed var(--ar-color-border);
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-fill);
+  color: var(--ar-color-text-secondary);
+  cursor: pointer;
+
+  .ar-icon {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--ar-color-primary);
+    background: var(--ar-color-primary-light-1);
+    color: var(--ar-color-primary);
+  }
+}
+
+.ar-upload-list {
+  display: block;
+  margin: var(--ar-spacing-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-upload[data-list-type="picture-card"] .ar-upload-list {
+  display: contents;
+}
+
+.ar-upload-item {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin-block-start: var(--ar-spacing-2);
+  padding: 8px;
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-fill-disabled);
+
+  &:first-child {
+    margin-block-start: 0;
+  }
+
+  &[data-status="error"] {
+    background: var(--ar-color-danger-light-1);
+  }
+}
+
+.ar-upload-item-content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.ar-upload-item-row {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--ar-spacing-1);
+}
+
+.ar-upload-file-icon {
+  display: inline-flex;
+  flex: none;
+  margin-inline-end: var(--ar-spacing-1);
+  color: var(--ar-color-primary);
+
+  .ar-icon {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+.ar-upload-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  a {
+    color: var(--ar-color-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.ar-upload-thumbnail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin-inline-end: var(--ar-spacing-3);
+  overflow: hidden;
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-fill);
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.ar-upload-action.ar-button {
+  flex: none;
+  inline-size: 24px;
+  min-inline-size: 24px;
+  block-size: 24px;
+  min-block-size: 24px;
+  padding: 0;
+  color: var(--ar-color-text-secondary);
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-upload-success {
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--ar-color-success);
+}
+
+.ar-upload-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-spacing-2);
+  margin-block-start: 6px;
+  color: var(--ar-color-text-secondary);
+  font-size: var(--ar-font-size-small);
+
+  progress {
+    flex: 1;
+    min-inline-size: 40px;
+    max-inline-size: 240px;
+    block-size: 4px;
+    appearance: none;
+    border: 0 solid;
+    border-radius: 2px;
+    overflow: clip;
+    background: var(--ar-color-fill-active);
+    color: var(--ar-color-primary);
+  }
+
+  progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  progress::-webkit-progress-value {
+    border-radius: 2px;
+    background: var(--ar-color-primary);
+  }
+
+  progress::-moz-progress-bar {
+    border-radius: 2px;
+    background: var(--ar-color-primary);
+  }
+}
+
+.ar-upload-error,
+.ar-upload-global-errors {
+  color: var(--ar-color-danger);
+  font-size: var(--ar-font-size-small);
+}
+
+.ar-upload-error {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-spacing-1);
+  margin-block-start: var(--ar-spacing-1);
+
+  .ar-icon {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-upload-global-errors {
+  margin-block-start: var(--ar-spacing-2);
+}
+
+.ar-upload[data-list-type="picture-card"] .ar-upload-item {
+  inline-size: 80px;
+  block-size: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ar-upload-picture {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--ar-color-fill);
+
+  > img,
+  > .ar-upload-preview-fallback {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.ar-upload-preview-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ar-color-text-placeholder);
+
+  .ar-icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+}
+
+.ar-upload-picture-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 50%);
+  opacity: 0;
+
+  &:hover,
+  &:focus-within,
+  .ar-upload-item[data-status="error"] & {
+    opacity: 1;
+  }
+
+  .ar-upload-action.ar-button {
+    color: var(--ar-color-white);
+
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 15%);
+      color: var(--ar-color-white);
+    }
+  }
+}
+
+.ar-upload-picture-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ar-spacing-1);
+}
+
+.ar-upload-picture-mask .ar-upload-error:has(+ .ar-upload-picture-actions) {
+  position: absolute;
+  inset-block-start: 8px;
+  margin: 0;
+  color: var(--ar-color-white);
+}
+
+.ar-upload-picture > .ar-upload-progress {
+  flex-direction: column;
+  justify-content: center;
+  block-size: 100%;
+  margin: 0;
+  padding: 8px;
+
+  progress {
+    flex: none;
+    inline-size: 100%;
+  }
+}
+
+.ar-upload[data-list-type="picture-card"] > .ar-upload-tip,
+.ar-upload[data-list-type="picture-card"] > .ar-upload-global-errors {
+  flex-basis: 100%;
+  margin-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-upload-dropzone,
+  .ar-upload-card,
+  .ar-upload-picture-mask {
+    transition: color 150ms linear, background-color 150ms linear, border-color 150ms linear, opacity 150ms linear;
+  }
+
+  .ar-upload-progress progress::-webkit-progress-value {
+    transition: inline-size 200ms linear;
+  }
+
+  .ar-upload-progress progress::-moz-progress-bar {
+    transition: inline-size 200ms linear;
+  }
+}

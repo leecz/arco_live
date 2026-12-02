@@ -1,0 +1,129 @@
+.ar-input-number {
+  display: inline-block;
+  inline-size: 100%;
+  min-inline-size: 0;
+
+  .ar-input-number-input {
+    inline-size: 100%;
+  }
+
+  input[type="number"] {
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
+
+.ar-input-number-step-layer {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-end: 3px;
+  display: flex;
+  flex-direction: column;
+  inline-size: 20px;
+  overflow: hidden;
+  border-radius: 1px;
+  opacity: 0;
+}
+
+.ar-input-number:hover .ar-input-number-step-layer,
+.ar-input-number:focus-within .ar-input-number-step-layer {
+  opacity: 1;
+}
+
+.ar-input-number-step.ar-button {
+  flex: 1 1 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--ar-color-fill);
+  color: var(--ar-color-text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--ar-color-fill-hover);
+    color: var(--ar-color-text);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--ar-color-fill-active);
+  }
+
+  &:disabled {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-text-placeholder);
+  }
+
+  .ar-icon {
+    inline-size: 10px;
+    block-size: 10px;
+  }
+}
+
+.ar-input-number-suffix {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ar-input-number:hover .ar-input-number-step-layer:not([hidden]) ~ .ar-input-number-suffix,
+.ar-input-number:focus-within .ar-input-number-step-layer:not([hidden]) ~ .ar-input-number-suffix {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ar-input-number[data-mode="button"] {
+  .ar-input {
+    text-align: center;
+  }
+
+  .ar-input-number-side {
+    display: block;
+    inline-size: var(--ar-input-height);
+    block-size: 100%;
+    padding: 0;
+  }
+
+  .ar-input-number-step.ar-button {
+    block-size: 100%;
+    border-radius: 0;
+  }
+
+  .ar-input-number-side .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  .ar-input-addon-before .ar-input-number-step {
+    border-start-start-radius: var(--ar-control-radius);
+    border-end-start-radius: var(--ar-control-radius);
+  }
+
+  .ar-input-addon-after .ar-input-number-step {
+    border-start-end-radius: var(--ar-control-radius);
+    border-end-end-radius: var(--ar-control-radius);
+  }
+}
+
+.ar-input-number[data-readonly="true"] .ar-input-number-step-layer {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .ar-input-number-step-layer {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-input-number-step-layer,
+  .ar-input-number-suffix {
+    transition: opacity 120ms linear;
+  }
+}

@@ -1,7 +1,7 @@
 import Config
 
 config :arco_live_storybook, ArcoLiveStorybookWeb.Endpoint,
-  http: [ip: {127, 0, 0, 1}, port: 4000],
+  http: [ip: {127, 0, 0, 1}, port: 4040],
   server: true,
   check_origin: false,
   code_reloader: true,

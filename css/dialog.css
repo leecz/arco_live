@@ -1,0 +1,214 @@
+.ar-dialog-root {
+  display: contents;
+}
+
+.ar-modal,
+.ar-drawer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-medium);
+  background: var(--ar-color-background);
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+  line-height: 1.5;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 40%);
+  }
+
+  &[data-show-mask="false"]::backdrop {
+    background: transparent;
+  }
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+.ar-modal {
+  inline-size: min(var(--ar-modal-width), calc(100vw - 32px));
+  max-inline-size: calc(100vw - 32px);
+  max-block-size: calc(100dvh - 64px);
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 16%);
+
+  &[open] {
+    display: flex;
+  }
+
+  &[data-align-center="false"] {
+    margin-block-start: 100px;
+  }
+
+  &[data-fullscreen="true"] {
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  &[data-simple="true"] {
+    padding: var(--ar-spacing-6);
+
+    .ar-dialog-header,
+    .ar-dialog-footer {
+      padding: 0;
+      border: 0;
+    }
+
+    .ar-dialog-header {
+      margin-block-end: var(--ar-spacing-3);
+    }
+
+    .ar-dialog-body {
+      padding: 0;
+    }
+
+    .ar-dialog-footer {
+      justify-content: center;
+      margin-block-start: var(--ar-spacing-5);
+    }
+  }
+}
+
+.ar-dialog-header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: 48px;
+  padding: 0 var(--ar-spacing-4);
+  gap: var(--ar-spacing-2);
+  border-block-end: 1px solid var(--ar-color-border);
+}
+
+.ar-dialog-title {
+  flex: 1;
+  margin: 0;
+  color: var(--ar-color-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ar-dialog-title-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ar-color-primary);
+
+  .ar-icon {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+}
+
+.ar-dialog-close {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--ar-spacing-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ar-radius-small);
+  background: transparent;
+  color: var(--ar-color-text-secondary);
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  &:hover {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: 2px;
+  }
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-dialog-body {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--ar-spacing-4);
+  overflow: auto;
+}
+
+.ar-dialog-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--ar-spacing-3) var(--ar-spacing-4);
+  gap: var(--ar-spacing-2);
+  border-block-start: 1px solid var(--ar-color-border);
+}
+
+.ar-drawer {
+  inline-size: min(var(--ar-drawer-width), 100vw);
+  max-inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 24px rgb(0 0 0 / 16%);
+
+  &[open] {
+    display: flex;
+  }
+
+  &[data-placement="right"] {
+    inset-inline-start: auto;
+  }
+
+  &[data-placement="left"] {
+    inset-inline-end: auto;
+  }
+
+  &[data-placement="top"],
+  &[data-placement="bottom"] {
+    inset-inline: 0;
+    inline-size: 100vw;
+    block-size: min(var(--ar-drawer-height), 100dvh);
+  }
+
+  &[data-placement="top"] {
+    inset-block-end: auto;
+  }
+
+  &[data-placement="bottom"] {
+    inset-block-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-modal {
+    transition: opacity 0.15s ease, scale 0.15s ease;
+  }
+
+  .ar-drawer {
+    transition: opacity 0.15s ease, translate 0.15s ease;
+  }
+}

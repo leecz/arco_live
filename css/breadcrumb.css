@@ -1,0 +1,197 @@
+.ar-breadcrumb {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  color: var(--ar-color-text-secondary);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.ar-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-breadcrumb-list > li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.ar-breadcrumb-list > li + li::before {
+  margin-inline: var(--ar-spacing-2);
+  color: var(--ar-color-text-placeholder);
+  content: var(--ar-breadcrumb-separator, "/") / "";
+}
+
+.ar-breadcrumb-list > li + li:has(> .ar-breadcrumb-separator-icon)::before {
+  content: none;
+}
+
+.ar-breadcrumb-separator-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-inline: var(--ar-spacing-2);
+  color: var(--ar-color-text-placeholder);
+
+  .ar-icon {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+}
+
+.ar-breadcrumb-item,
+.ar-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: 24px;
+  padding-inline: var(--ar-spacing-2);
+  gap: var(--ar-spacing-1);
+  border-radius: var(--ar-radius-small);
+  color: var(--ar-color-text-secondary);
+  line-height: 1.5;
+  white-space: nowrap;
+
+  .ar-icon {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    color: var(--ar-color-text-placeholder);
+  }
+}
+
+.ar-breadcrumb-link {
+  position: relative;
+  margin-inline: calc(-1 * var(--ar-spacing-2));
+  background: transparent;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-primary);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    background: var(--ar-color-fill);
+    color: var(--ar-color-primary);
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: -2px;
+  }
+
+  &[aria-current="page"] {
+    color: var(--ar-color-text);
+    font-weight: 500;
+  }
+}
+
+.ar-breadcrumb-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-breadcrumb-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0 var(--ar-spacing-1);
+  border: 0;
+  border-radius: var(--ar-radius-small);
+  background: transparent;
+  color: var(--ar-color-text-secondary);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: -2px;
+  }
+
+  .ar-icon {
+    inline-size: 12px;
+    block-size: 12px;
+    transition: rotate 0.2s ease;
+  }
+
+  &[aria-expanded="true"] > .ar-icon {
+    rotate: 180deg;
+  }
+}
+
+.ar-breadcrumb-ellipsis {
+  display: inline-flex;
+  align-items: center;
+
+  .ar-icon {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+.ar-breadcrumb-dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: 1000;
+  inline-size: max-content;
+  min-inline-size: 160px;
+  max-inline-size: min(280px, calc(100vw - 16px));
+  overflow: visible;
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-medium);
+  background: var(--ar-color-background);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+
+  &[hidden] {
+    display: none;
+  }
+
+  > .ar-menu {
+    inline-size: 100%;
+  }
+
+  .ar-menu-list {
+    padding: var(--ar-spacing-1);
+    gap: var(--ar-spacing-1);
+  }
+
+  .ar-menu-item {
+    min-block-size: 32px;
+    padding-inline: var(--ar-spacing-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-breadcrumb-link,
+  .ar-breadcrumb-trigger .ar-icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ar-breadcrumb-link[aria-current="page"] {
+    text-decoration: underline;
+  }
+}

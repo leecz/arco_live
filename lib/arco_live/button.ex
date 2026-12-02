@@ -94,7 +94,8 @@ defmodule ArcoLive.Button do
   )
 
   attr(:rest, :global,
-    include: ~w(phx-click phx-value-id form name value),
+    include:
+      ~w(phx-click phx-value-id phx-value-ref phx-value-upload form name value popovertarget popovertargetaction),
     doc: "Additional HTML attributes and LiveView bindings."
   )
 

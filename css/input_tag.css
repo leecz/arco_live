@@ -1,0 +1,209 @@
+.ar-input-tag {
+  --ar-input-tag-height: var(--ar-control-height-medium);
+  --ar-input-tag-accent: var(--ar-color-primary);
+  --ar-input-tag-bg: var(--ar-input-bg);
+
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: 6px;
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-size="mini"] {
+    --ar-input-tag-height: var(--ar-control-height-mini);
+    font-size: var(--ar-font-size-small);
+  }
+
+  &[data-size="small"] {
+    --ar-input-tag-height: var(--ar-control-height-small);
+  }
+
+  &[data-size="large"] {
+    --ar-input-tag-height: var(--ar-control-height-large);
+  }
+
+  &[data-status="error"] {
+    --ar-input-tag-accent: var(--ar-color-danger);
+    --ar-input-tag-bg: var(--ar-color-danger-light-1);
+  }
+
+  &[data-status="warning"] {
+    --ar-input-tag-accent: var(--ar-color-warning);
+    --ar-input-tag-bg: var(--ar-color-warning-light-1);
+  }
+}
+
+.ar-input-tag-label {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: var(--ar-spacing-1);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ar-input-tag-required,
+.ar-input-tag-error-message {
+  color: var(--ar-color-danger);
+}
+
+.ar-input-tag-hint,
+.ar-input-tag-message {
+  margin: 0;
+  color: var(--ar-color-text-secondary);
+  font-size: var(--ar-font-size-small);
+  line-height: 1.5;
+}
+
+.ar-input-tag-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--ar-input-tag-height);
+  padding: 3px var(--ar-spacing-3);
+  gap: var(--ar-spacing-2);
+  border: 1px solid transparent;
+  border-radius: var(--ar-control-radius);
+  background: var(--ar-input-tag-bg);
+  cursor: text;
+  transition: background-color 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    background: var(--ar-input-bg-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--ar-input-tag-accent);
+    background: var(--ar-input-bg-focus);
+    outline: 2px solid var(--ar-input-tag-accent);
+    outline-offset: 1px;
+  }
+
+  .ar-input-tag[data-disabled="true"] &,
+  .ar-input-tag[data-readonly="true"] & {
+    background: var(--ar-input-bg-disabled);
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+  }
+}
+
+.ar-input-tag-tags {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--ar-spacing-1);
+
+  .ar-tag[data-collapsed="true"] {
+    display: none;
+  }
+
+  .ar-tag {
+    max-inline-size: 100%;
+    background: var(--ar-color-background);
+  }
+}
+
+.ar-input-tag-input {
+  flex: 1 1 80px;
+  min-inline-size: 64px;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--ar-color-text-placeholder);
+  }
+}
+
+.ar-input-tag-expander {
+  flex: none;
+  padding: 1px 4px;
+  border: 0;
+  border-radius: var(--ar-control-radius);
+  background: transparent;
+  color: var(--ar-color-primary);
+  font: inherit;
+  font-size: var(--ar-font-size-small);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ar-color-fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-input-tag-accent);
+  }
+}
+
+.ar-input-tag-prefix,
+.ar-input-tag-suffix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ar-color-text-secondary);
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-input-tag-clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  margin-inline-end: -4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ar-color-text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ar-color-fill-hover);
+    color: var(--ar-color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-input-tag-accent);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+@media (pointer: coarse) {
+  .ar-input-tag-control {
+    min-block-size: max(var(--ar-input-tag-height), 48px);
+  }
+
+  .ar-input-tag-input {
+    font-size: max(1rem, 1em);
+  }
+}

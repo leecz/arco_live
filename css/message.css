@@ -1,0 +1,138 @@
+.ar-message-root {
+  font-family: var(--ar-font-family);
+}
+
+.ar-message-trigger {
+  display: inline-flex;
+}
+
+.ar-message {
+  position: fixed;
+  z-index: 1100;
+  inset: 40px 0 auto;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ar-color-text);
+  overflow: visible;
+
+  &[data-position="bottom"] {
+    inset: auto 0 40px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ar-message-content {
+  --ar-message-accent: var(--ar-color-text);
+
+  display: flex;
+  align-items: center;
+  gap: var(--ar-spacing-2);
+  max-inline-size: 100%;
+  min-block-size: 40px;
+  padding: 9px 15px;
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-background);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  font-size: var(--ar-font-size-medium);
+  line-height: 1.5715;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-status="info"],
+  &[data-status="loading"] {
+    --ar-message-accent: var(--ar-color-primary);
+  }
+
+  &[data-status="success"] {
+    --ar-message-accent: var(--ar-color-success);
+  }
+
+  &[data-status="warning"] {
+    --ar-message-accent: var(--ar-color-warning);
+  }
+
+  &[data-status="error"] {
+    --ar-message-accent: var(--ar-color-danger);
+  }
+}
+
+.ar-message[data-state="closed"] .ar-message-content {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+}
+
+.ar-message[data-position="bottom"][data-state="closed"] .ar-message-content {
+  transform: translateY(8px);
+}
+
+.ar-message-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ar-message-accent);
+
+  .ar-icon {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
+
+.ar-message-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ar-message-close.ar-button {
+  flex: none;
+  inline-size: 20px;
+  min-inline-size: 20px;
+  block-size: 20px;
+  min-block-size: 20px;
+  margin-inline-start: 6px;
+  padding: 0;
+  color: var(--ar-color-text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--ar-color-fill);
+    color: var(--ar-color-text);
+  }
+
+  .ar-icon {
+    inline-size: 12px;
+    block-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-message-content {
+    transition: opacity 150ms linear, transform 150ms ease-out;
+  }
+}
+
+@media (max-width: 360px) {
+  .ar-message {
+    max-inline-size: calc(100vw - 20px);
+  }
+
+  .ar-message-content {
+    align-items: flex-start;
+    padding-inline: 12px;
+  }
+}

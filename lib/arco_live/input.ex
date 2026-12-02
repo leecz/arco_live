@@ -122,7 +122,8 @@ defmodule ArcoLive.Input do
   )
 
   attr(:rest, :global,
-    include: ~w(autocomplete autocorrect autocapitalize spellcheck inputmode enterkeyhint),
+    include:
+      ~w(autocomplete autocorrect autocapitalize spellcheck inputmode enterkeyhint min max step),
     doc: "Additional native input attributes and LiveView event bindings."
   )
 

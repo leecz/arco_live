@@ -1,0 +1,267 @@
+.ar-time-picker {
+  --ar-time-picker-height: var(--ar-control-height-medium);
+  --ar-time-picker-padding-inline: var(--ar-spacing-3);
+  --ar-time-picker-accent: var(--ar-color-primary);
+  --ar-time-picker-bg: var(--ar-input-bg);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: 6px;
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-size="mini"] {
+    --ar-time-picker-height: var(--ar-control-height-mini);
+    --ar-time-picker-padding-inline: var(--ar-spacing-2);
+    font-size: var(--ar-font-size-small);
+  }
+
+  &[data-size="small"] {
+    --ar-time-picker-height: var(--ar-control-height-small);
+  }
+
+  &[data-size="large"] {
+    --ar-time-picker-height: var(--ar-control-height-large);
+    --ar-time-picker-padding-inline: var(--ar-spacing-4);
+  }
+
+  &[data-status="error"] {
+    --ar-time-picker-accent: var(--ar-color-danger);
+    --ar-time-picker-bg: var(--ar-color-danger-light-1);
+  }
+
+  &[data-status="warning"] {
+    --ar-time-picker-accent: var(--ar-color-warning);
+    --ar-time-picker-bg: var(--ar-color-warning-light-1);
+  }
+}
+
+.ar-time-picker-label {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: var(--ar-spacing-1);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ar-time-picker-required,
+.ar-time-picker-error-message {
+  color: var(--ar-color-danger);
+}
+
+.ar-time-picker-hint,
+.ar-time-picker-message {
+  margin: 0;
+  color: var(--ar-color-text-secondary);
+  font-size: var(--ar-font-size-small);
+  line-height: 1.5;
+}
+
+.ar-time-picker-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ar-time-picker-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ar-time-picker-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+  block-size: var(--ar-time-picker-height);
+  margin: 0;
+  padding: 0 var(--ar-time-picker-padding-inline);
+  gap: var(--ar-spacing-2);
+  border: 1px solid transparent;
+  border-radius: var(--ar-control-radius);
+  background: var(--ar-time-picker-bg);
+  color: var(--ar-color-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ar-input-bg-hover);
+  }
+
+  &:focus-visible {
+    border-color: var(--ar-time-picker-accent);
+    background: var(--ar-input-bg-focus);
+    outline: 2px solid var(--ar-time-picker-accent);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background: var(--ar-input-bg-disabled);
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+  }
+}
+
+.ar-time-picker-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-placeholder-active="true"] {
+    color: var(--ar-color-text-placeholder);
+  }
+}
+
+.ar-time-picker-clock-icon,
+.ar-time-picker-clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ar-color-text-secondary);
+
+  .ar-icon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
+.ar-time-picker-clear {
+  position: absolute;
+  inset-inline-end: var(--ar-time-picker-padding-inline);
+  z-index: 1;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ar-time-picker-bg);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ar-color-fill-hover);
+    color: var(--ar-color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-time-picker-accent);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ar-time-picker-control:has(.ar-time-picker-clear:not([hidden])) .ar-time-picker-clock-icon {
+  visibility: hidden;
+}
+
+.ar-time-picker-positioner {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: 1000;
+  max-inline-size: calc(100dvw - 16px);
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-medium);
+  background: var(--ar-color-background);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  overflow: hidden;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ar-time-picker-columns {
+  display: flex;
+  align-items: stretch;
+}
+
+.ar-time-picker-column {
+  inline-size: 64px;
+  block-size: 224px;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  & + & {
+    border-inline-start: 1px solid var(--ar-color-border);
+  }
+}
+
+.ar-time-picker-option {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 28px;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ar-color-text);
+  font: inherit;
+  font-size: var(--ar-font-size-small);
+  text-align: center;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--ar-color-fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ar-color-primary);
+    outline-offset: -2px;
+  }
+
+  &[aria-selected="true"] {
+    background: var(--ar-color-fill);
+    font-weight: 500;
+  }
+
+  &:disabled {
+    color: var(--ar-color-text-placeholder);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ar-time-picker-extra {
+  padding: var(--ar-spacing-3);
+  border-block-start: 1px solid var(--ar-color-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-time-picker-trigger,
+  .ar-time-picker-option {
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+}

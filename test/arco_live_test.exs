@@ -18,6 +18,12 @@ defmodule ArcoLiveTest do
     assert html =~ ~s(aria-label="完成")
   end
 
+  test "imports ar_image" do
+    html = render_component(&ar_image/1, id: "cover", src: "/cover.jpg", alt: "Cover")
+    assert html =~ ~s(phx-hook="ArcoLiveImage")
+    assert html =~ ~s(alt="Cover")
+  end
+
   test "imports ar_button_group" do
     html =
       render_component(&ar_button_group/1,
@@ -54,11 +60,29 @@ defmodule ArcoLiveTest do
     assert html =~ "Username"
   end
 
+  test "imports ar_input_number" do
+    html = render_component(&ar_input_number/1, name: "quantity", value: 2)
+    assert html =~ ~s(type="number")
+    assert html =~ ~s(phx-hook="ArcoLiveInputNumber")
+  end
+
+  test "imports ar_input_tag" do
+    html = render_component(&ar_input_tag/1, id: "skills", name: "skills", value: ["Elixir"])
+    assert html =~ ~s(phx-hook="ArcoLiveInputTag")
+    assert html =~ "Elixir"
+  end
+
   test "imports ar_checkbox" do
     html = render_component(&ar_checkbox/1, id: "terms", label: "Accept terms")
 
     assert html =~ ~s(type="checkbox")
     assert html =~ "Accept terms"
+  end
+
+  test "imports ar_color_picker" do
+    html = render_component(&ar_color_picker/1, id: "brand", name: "brand")
+    assert html =~ ~s(phx-hook="ArcoLiveColorPicker")
+    assert html =~ ~s(popover="auto")
   end
 
   test "imports ar_checkbox_group" do
@@ -134,6 +158,12 @@ defmodule ArcoLiveTest do
     assert html =~ "Birthday"
   end
 
+  test "imports ar_time_picker" do
+    html = render_component(&ar_time_picker/1, id: "meeting", value: "09:30")
+    assert html =~ ~s(phx-hook="ArcoLiveTimePicker")
+    assert html =~ "09:30"
+  end
+
   test "imports ar_date_range_picker" do
     html =
       render_component(&ar_date_range_picker/1,
@@ -195,16 +225,134 @@ defmodule ArcoLiveTest do
     assert html =~ ~s(aria-current="page")
   end
 
+  test "imports ar_menu" do
+    html =
+      render_component(&ar_menu/1,
+        id: "main-menu",
+        items: [%{key: "home", label: "Home"}]
+      )
+
+    assert html =~ ~s(phx-hook="ArcoLiveMenu")
+    assert html =~ "Home"
+  end
+
+  test "imports ar_breadcrumb" do
+    html =
+      render_component(&ar_breadcrumb/1,
+        id: "pages",
+        items: [%{label: "Home", href: "/"}, %{label: "Current"}]
+      )
+
+    assert html =~ ~s(phx-hook="ArcoLiveBreadcrumb")
+    assert html =~ ~s(aria-current="page")
+  end
+
+  test "imports ar_dropdown" do
+    html =
+      render_component(&ar_dropdown/1,
+        id: "actions",
+        label: "Actions",
+        items: [%{key: "edit", label: "Edit"}]
+      )
+
+    assert html =~ ~s(phx-hook="ArcoLiveDropdown")
+    assert html =~ ~s(phx-hook="ArcoLiveMenu")
+    assert html =~ "Actions"
+  end
+
+  test "imports ar_modal and ar_drawer" do
+    inner_block = [%{__slot__: :inner_block, inner_block: fn _, _ -> "Content" end}]
+
+    modal = render_component(&ar_modal/1, id: "modal", title: "Modal", inner_block: inner_block)
+    assert modal =~ ~s(data-kind="modal")
+    assert modal =~ ~s(phx-hook="ArcoLiveDialog")
+
+    drawer =
+      render_component(&ar_drawer/1, id: "drawer", title: "Drawer", inner_block: inner_block)
+
+    assert drawer =~ ~s(data-kind="drawer")
+    assert drawer =~ ~s(phx-hook="ArcoLiveDialog")
+  end
+
+  test "imports ar_tooltip" do
+    trigger = [
+      %{
+        __slot__: :trigger_content,
+        inner_block: fn _, _ -> Phoenix.HTML.raw("<button>Help</button>") end
+      }
+    ]
+
+    html =
+      render_component(&ar_tooltip/1,
+        id: "help",
+        content: "Helpful text",
+        trigger_content: trigger
+      )
+
+    assert html =~ ~s(role="tooltip")
+    assert html =~ "Helpful text"
+  end
+
+  test "imports ar_alert and ar_message" do
+    alert = render_component(&ar_alert/1, id: "alert", status: "success", label: "Saved")
+    assert alert =~ ~s(phx-hook="ArcoLiveAlert")
+    assert alert =~ ~s(data-status="success")
+
+    message = render_component(&ar_message/1, id: "message", label: "Saved")
+    assert message =~ ~s(phx-hook="ArcoLiveMessage")
+    assert message =~ ~s(popover="manual")
+  end
+
+  test "imports ar_notification and ar_popconfirm" do
+    notification =
+      render_component(&ar_notification/1, id: "notice", title: "Saved", label: "Complete")
+
+    assert notification =~ ~s(phx-hook="ArcoLiveNotification")
+
+    trigger = [
+      %{__slot__: :trigger, inner_block: fn _, _ -> Phoenix.HTML.raw("<button>Open</button>") end}
+    ]
+
+    popconfirm = render_component(&ar_popconfirm/1, id: "confirm", trigger: trigger)
+    assert popconfirm =~ ~s(phx-hook="ArcoLivePopconfirm")
+    assert popconfirm =~ ~s(popover="auto")
+  end
+
+  test "imports ar_statistic" do
+    html =
+      render_component(&ar_statistic/1,
+        id: "revenue",
+        title: "Revenue",
+        value: 12500,
+        group_separator: true
+      )
+
+    assert html =~ ~s(phx-hook="ArcoLiveStatistic")
+    assert html =~ "12,500"
+  end
+
+  test "imports ar_upload" do
+    upload = %Phoenix.LiveView.UploadConfig{name: :files, ref: "phx-files", accept: :any}
+    html = render_component(&ar_upload/1, id: "files", upload: upload)
+
+    assert html =~ ~s(phx-hook="ArcoLiveUpload")
+    assert html =~ ~s(type="file")
+  end
+
   test "exposes prefixed component metadata" do
     components = ArcoLive.__components__()
 
     assert components.ar_button == ArcoLive.Button.__components__().button
     assert components.ar_icon == ArcoLive.Icon.__components__().icon
+    assert components.ar_image == ArcoLive.Image.__components__().image
     assert components.ar_button_group == ArcoLive.ButtonGroup.__components__().button_group
     assert components.ar_space == ArcoLive.Space.__components__().space
     assert components.ar_table == ArcoLive.Table.__components__().table
     assert components.ar_input == ArcoLive.Input.__components__().input
+    assert components.ar_input_number == ArcoLive.InputNumber.__components__().input_number
+    assert components.ar_input_tag == ArcoLive.InputTag.__components__().input_tag
     assert components.ar_checkbox == ArcoLive.Checkbox.__components__().checkbox
+    assert components.ar_color_picker == ArcoLive.ColorPicker.__components__().color_picker
     assert components.ar_checkbox_group == ArcoLive.Checkbox.__components__().checkbox_group
     assert components.ar_select == ArcoLive.Select.__components__().select
     assert components.ar_radio == ArcoLive.Radio.__components__().radio
@@ -214,6 +362,7 @@ defmodule ArcoLiveTest do
     assert components.ar_form == ArcoLive.Form.__components__().form
     assert components.ar_form_item == ArcoLive.Form.__components__().form_item
     assert components.ar_date_picker == ArcoLive.DatePicker.__components__().date_picker
+    assert components.ar_time_picker == ArcoLive.TimePicker.__components__().time_picker
 
     assert components.ar_date_range_picker ==
              ArcoLive.DateRangePicker.__components__().date_range_picker
@@ -223,5 +372,17 @@ defmodule ArcoLiveTest do
     assert components.ar_tag == ArcoLive.Tag.__components__().tag
     assert components.ar_tabs == ArcoLive.Tabs.__components__().tabs
     assert components.ar_pagination == ArcoLive.Pagination.__components__().pagination
+    assert components.ar_menu == ArcoLive.Menu.__components__().menu
+    assert components.ar_breadcrumb == ArcoLive.Breadcrumb.__components__().breadcrumb
+    assert components.ar_dropdown == ArcoLive.Dropdown.__components__().dropdown
+    assert components.ar_modal == ArcoLive.Modal.__components__().modal
+    assert components.ar_drawer == ArcoLive.Drawer.__components__().drawer
+    assert components.ar_tooltip == ArcoLive.Tooltip.__components__().tooltip
+    assert components.ar_alert == ArcoLive.Alert.__components__().alert
+    assert components.ar_message == ArcoLive.Message.__components__().message
+    assert components.ar_notification == ArcoLive.Notification.__components__().notification
+    assert components.ar_popconfirm == ArcoLive.Popconfirm.__components__().popconfirm
+    assert components.ar_statistic == ArcoLive.Statistic.__components__().statistic
+    assert components.ar_upload == ArcoLive.Upload.__components__().upload
   end
 end
