@@ -1,0 +1,230 @@
+.ar-card {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  border: 1px solid var(--ar-color-border);
+  border-radius: var(--ar-radius-small);
+  background: var(--ar-color-background);
+  color: var(--ar-color-text-secondary);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+  line-height: 1.5;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-bordered="false"] {
+    border-color: transparent;
+    border-radius: 0;
+  }
+
+  &[data-hoverable="true"]:hover {
+    box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  }
+}
+
+.ar-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 46px;
+  padding-inline: var(--ar-spacing-4);
+  gap: var(--ar-spacing-4);
+  overflow: hidden;
+  border-block-end: 1px solid var(--ar-color-border);
+}
+
+.ar-card-title,
+.ar-card-meta-title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ar-color-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-card-title {
+  flex: 1 1 auto;
+}
+
+.ar-card-extra {
+  flex: none;
+  overflow: hidden;
+  color: var(--ar-color-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-card-cover {
+  overflow: hidden;
+
+  > * {
+    display: block;
+    inline-size: 100%;
+  }
+}
+
+.ar-card[data-bordered="true"] .ar-card-cover {
+  border-start-start-radius: var(--ar-radius-small);
+  border-start-end-radius: var(--ar-radius-small);
+}
+
+.ar-card-body {
+  padding: var(--ar-spacing-4);
+  color: var(--ar-color-text-secondary);
+}
+
+.ar-card[data-loading="true"] .ar-card-body {
+  overflow: hidden;
+  text-align: center;
+}
+
+.ar-card-progress {
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid var(--ar-color-primary-light-2);
+  border-block-start-color: var(--ar-color-primary);
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
+  color: var(--ar-color-primary);
+
+  &::-webkit-progress-bar,
+  &::-webkit-progress-value {
+    background: transparent;
+  }
+
+  &::-moz-progress-bar {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ar-card-spin 800ms linear infinite;
+  }
+}
+
+.ar-card-actions {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--ar-spacing-4) var(--ar-spacing-4);
+}
+
+.ar-card-actions-right {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: var(--ar-spacing-6);
+}
+
+.ar-card-actions-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  color: var(--ar-color-text-secondary);
+
+  &:hover {
+    color: var(--ar-color-primary);
+  }
+}
+
+.ar-card-meta-content {
+  min-inline-size: 0;
+}
+
+.ar-card-meta-description {
+  margin: var(--ar-spacing-1) 0 0;
+  color: var(--ar-color-text-secondary);
+}
+
+.ar-card-meta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--ar-spacing-5);
+  gap: var(--ar-spacing-4);
+}
+
+.ar-card-meta-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.ar-card-meta-actions {
+  padding: 0;
+}
+
+.ar-card-body:has(> .ar-card-grid) {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -1px;
+  padding: 0;
+}
+
+.ar-card-grid {
+  position: relative;
+  inline-size: 33.333333%;
+  box-shadow: 1px 0 0 0 var(--ar-color-border), 0 1px 0 0 var(--ar-color-border), 1px 1px 0 0 var(--ar-color-border), 1px 0 0 0 var(--ar-color-border) inset, 0 1px 0 0 var(--ar-color-border) inset;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &[data-hoverable="true"]:hover {
+    z-index: 1;
+
+    &::before {
+      box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+    }
+  }
+
+  .ar-card {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.ar-card[data-size="small"] {
+  .ar-card-header {
+    block-size: 40px;
+  }
+
+  .ar-card-body {
+    padding: var(--ar-spacing-3);
+  }
+
+  > .ar-card-actions {
+    padding: 0 var(--ar-spacing-3) var(--ar-spacing-3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ar-card,
+  .ar-card-grid::before {
+    transition: box-shadow 160ms linear;
+  }
+}
+
+@media (forced-colors: active) {
+  .ar-card[data-hoverable="true"]:hover,
+  .ar-card-grid[data-hoverable="true"]:hover::before {
+    outline: 1px solid Highlight;
+  }
+}
+
+@keyframes ar-card-spin {
+  to {
+    rotate: 360deg;
+  }
+}

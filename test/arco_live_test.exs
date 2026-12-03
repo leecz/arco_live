@@ -34,6 +34,22 @@ defmodule ArcoLiveTest do
     assert group =~ ~s(id="team-avatar-1")
   end
 
+  test "imports ar_card, ar_card_meta, and ar_card_grid" do
+    card = render_component(&ar_card/1, title: "Card")
+    assert card =~ ~r/<article/
+    assert card =~ "Card"
+
+    meta = render_component(&ar_card_meta/1, title: "Meta")
+    assert meta =~ ~s(class="ar-card-meta")
+
+    grid =
+      render_component(&ar_card_grid/1,
+        inner_block: [%{__slot__: :inner_block, inner_block: fn _, _ -> "Grid" end}]
+      )
+
+    assert grid =~ "Grid"
+  end
+
   test "imports ar_button_group" do
     html =
       render_component(&ar_button_group/1,
@@ -381,6 +397,9 @@ defmodule ArcoLiveTest do
     assert components.ar_image == ArcoLive.Image.__components__().image
     assert components.ar_avatar == ArcoLive.Avatar.__components__().avatar
     assert components.ar_avatar_group == ArcoLive.Avatar.__components__().avatar_group
+    assert components.ar_card == ArcoLive.Card.__components__().card
+    assert components.ar_card_meta == ArcoLive.Card.__components__().card_meta
+    assert components.ar_card_grid == ArcoLive.Card.__components__().card_grid
     assert components.ar_button_group == ArcoLive.ButtonGroup.__components__().button_group
     assert components.ar_space == ArcoLive.Space.__components__().space
     assert components.ar_table == ArcoLive.Table.__components__().table

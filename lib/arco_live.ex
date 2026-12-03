@@ -22,6 +22,15 @@ defmodule ArcoLive do
   @doc "Renders a stacked avatar group with `<.ar_avatar_group>`."
   def ar_avatar_group(assigns), do: ArcoLive.Avatar.avatar_group(assigns)
 
+  @doc "Renders a semantic content card with `<.ar_card>`."
+  def ar_card(assigns), do: ArcoLive.Card.card(assigns)
+
+  @doc "Renders card meta content with `<.ar_card_meta>`."
+  def ar_card_meta(assigns), do: ArcoLive.Card.card_meta(assigns)
+
+  @doc "Renders a segmented card grid region with `<.ar_card_grid>`."
+  def ar_card_grid(assigns), do: ArcoLive.Card.card_grid(assigns)
+
   @doc "Renders a button group with `<.ar_button_group>`."
   def ar_button_group(assigns), do: ArcoLive.ButtonGroup.button_group(assigns)
 
@@ -147,6 +156,9 @@ defmodule ArcoLive do
       ar_image: ArcoLive.Image.__components__().image,
       ar_avatar: ArcoLive.Avatar.__components__().avatar,
       ar_avatar_group: ArcoLive.Avatar.__components__().avatar_group,
+      ar_card: ArcoLive.Card.__components__().card,
+      ar_card_meta: ArcoLive.Card.__components__().card_meta,
+      ar_card_grid: ArcoLive.Card.__components__().card_grid,
       ar_button_group: ArcoLive.ButtonGroup.__components__().button_group,
       ar_space: ArcoLive.Space.__components__().space,
       ar_table: ArcoLive.Table.__components__().table,
@@ -198,6 +210,9 @@ defmodule ArcoLive do
           ar_image: 1,
           ar_avatar: 1,
           ar_avatar_group: 1,
+          ar_card: 1,
+          ar_card_meta: 1,
+          ar_card_grid: 1,
           ar_button_group: 1,
           ar_space: 1,
           ar_table: 1,
