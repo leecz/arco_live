@@ -1,0 +1,163 @@
+.ar-verification-code {
+  --ar-verification-code-cell-size: var(--ar-control-height-medium);
+  --ar-verification-code-accent: var(--ar-color-primary);
+  --ar-verification-code-bg: var(--ar-input-bg);
+  --ar-verification-code-bg-hover: var(--ar-input-bg-hover);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: 6px;
+  color: var(--ar-color-text);
+  font-family: var(--ar-font-family);
+  font-size: var(--ar-font-size-medium);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[data-size="mini"] {
+    --ar-verification-code-cell-size: var(--ar-control-height-mini);
+
+    font-size: var(--ar-font-size-small);
+  }
+
+  &[data-size="small"] {
+    --ar-verification-code-cell-size: var(--ar-control-height-small);
+  }
+
+  &[data-size="large"] {
+    --ar-verification-code-cell-size: var(--ar-control-height-large);
+  }
+
+  &[data-status="error"] {
+    --ar-verification-code-accent: var(--ar-color-danger);
+    --ar-verification-code-bg: var(--ar-color-danger-light-1);
+    --ar-verification-code-bg-hover: var(--ar-color-danger-light-2);
+  }
+
+  &[data-status="warning"] {
+    --ar-verification-code-accent: var(--ar-color-warning);
+    --ar-verification-code-bg: var(--ar-color-warning-light-1);
+    --ar-verification-code-bg-hover: var(--ar-color-warning-light-2);
+  }
+}
+
+.ar-verification-code-control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  max-inline-size: 100%;
+}
+
+.ar-verification-code-native {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  cursor: text;
+  -webkit-text-fill-color: transparent;
+
+  &::selection {
+    background: transparent;
+  }
+}
+
+.ar-verification-code-cells,
+.ar-verification-code-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-spacing-1);
+}
+
+.ar-verification-code-cells {
+  pointer-events: none;
+}
+
+.ar-verification-code-cell {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ar-verification-code-cell-size);
+  block-size: var(--ar-verification-code-cell-size);
+  border: 1px solid transparent;
+  border-radius: var(--ar-control-radius);
+  background: var(--ar-verification-code-bg);
+  color: var(--ar-color-text);
+  font-family: ui-monospace, monospace;
+  font-size: inherit;
+  line-height: 1;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ar-verification-code-control:hover .ar-verification-code-cell {
+  background: var(--ar-verification-code-bg-hover);
+}
+
+.ar-verification-code-control:has(.ar-verification-code-native:focus-visible) {
+  .ar-verification-code-cell[data-active] {
+    border-color: var(--ar-verification-code-accent);
+    background: var(--ar-input-bg-focus);
+    outline: 2px solid var(--ar-verification-code-accent);
+    outline-offset: 1px;
+  }
+
+  .ar-verification-code-cell[data-selected] {
+    background: var(--ar-color-primary-light-1);
+  }
+}
+
+.ar-verification-code-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--ar-spacing-2);
+  color: var(--ar-color-text-secondary);
+  line-height: 1;
+}
+
+.ar-verification-code[data-disabled="true"] {
+  .ar-verification-code-native {
+    cursor: not-allowed;
+  }
+
+  .ar-verification-code-cell,
+  .ar-verification-code-control:hover .ar-verification-code-cell {
+    background: var(--ar-input-bg-disabled);
+    color: var(--ar-color-text-placeholder);
+  }
+}
+
+.ar-verification-code[data-readonly="true"] .ar-verification-code-native {
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .ar-verification-code {
+    --ar-verification-code-cell-size: max(var(--ar-control-height-medium), 48px);
+
+    font-size: max(1rem, 1em);
+  }
+}
+
+@media (forced-colors: active) {
+  .ar-verification-code-control:has(.ar-verification-code-native:focus-visible) {
+    .ar-verification-code-cell[data-active] {
+      outline-color: Highlight;
+    }
+  }
+}

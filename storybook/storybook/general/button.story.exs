@@ -176,12 +176,12 @@ defmodule ArcoLive.Storybook.Button do
           },
           %Variation{
             id: :link_navigate,
-            attributes: %{variant: "primary", navigate: "/storybook/button"},
+            attributes: %{variant: "primary", navigate: "/storybook/general/button"},
             slots: ["LiveView Navigate"]
           },
           %Variation{
             id: :link_patch,
-            attributes: %{variant: "outline", patch: "/storybook/button?locale=zh-CN"},
+            attributes: %{variant: "outline", patch: "/storybook/general/button?locale=zh-CN"},
             slots: ["LiveView Patch"]
           },
           %Variation{

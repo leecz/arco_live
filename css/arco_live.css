@@ -10,6 +10,8 @@
 @import "./table.css" layer(arco.components);
 @import "./input.css" layer(arco.components);
 @import "./auto_complete.css" layer(arco.components);
+@import "./mentions.css" layer(arco.components);
+@import "./verification_code.css" layer(arco.components);
 @import "./input_number.css" layer(arco.components);
 @import "./input_tag.css" layer(arco.components);
 @import "./checkbox.css" layer(arco.components);

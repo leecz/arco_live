@@ -68,6 +68,22 @@ defmodule ArcoLiveTest do
     assert html =~ "Elixir"
   end
 
+  test "imports ar_mentions" do
+    html = render_component(&ar_mentions/1, id: "comment", options: ["alice"])
+
+    assert html =~ ~s(phx-hook="ArcoLiveMentions")
+    assert html =~ ~r/<textarea[^>]*role="combobox"/
+    assert html =~ "alice"
+  end
+
+  test "imports ar_verification_code" do
+    html = render_component(&ar_verification_code/1, id: "code", value: "012345")
+
+    assert html =~ ~s(phx-hook="ArcoLiveVerificationCode")
+    assert html =~ ~s(autocomplete="one-time-code")
+    assert html =~ ~s(value="012345")
+  end
+
   test "imports ar_input_number" do
     html = render_component(&ar_input_number/1, name: "quantity", value: 2)
     assert html =~ ~s(type="number")
@@ -358,6 +374,11 @@ defmodule ArcoLiveTest do
     assert components.ar_table == ArcoLive.Table.__components__().table
     assert components.ar_input == ArcoLive.Input.__components__().input
     assert components.ar_auto_complete == ArcoLive.AutoComplete.__components__().auto_complete
+    assert components.ar_mentions == ArcoLive.Mentions.__components__().mentions
+
+    assert components.ar_verification_code ==
+             ArcoLive.VerificationCode.__components__().verification_code
+
     assert components.ar_input_number == ArcoLive.InputNumber.__components__().input_number
     assert components.ar_input_tag == ArcoLive.InputTag.__components__().input_tag
     assert components.ar_checkbox == ArcoLive.Checkbox.__components__().checkbox

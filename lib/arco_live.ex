@@ -31,6 +31,12 @@ defmodule ArcoLive do
   @doc "Renders a text input with suggestions using `<.ar_auto_complete>`."
   def ar_auto_complete(assigns), do: ArcoLive.AutoComplete.auto_complete(assigns)
 
+  @doc "Renders a textarea with mention suggestions using `<.ar_mentions>`."
+  def ar_mentions(assigns), do: ArcoLive.Mentions.mentions(assigns)
+
+  @doc "Renders a segmented verification code input with `<.ar_verification_code>`."
+  def ar_verification_code(assigns), do: ArcoLive.VerificationCode.verification_code(assigns)
+
   @doc "Renders a numeric input with `<.ar_input_number>`."
   def ar_input_number(assigns), do: ArcoLive.InputNumber.input_number(assigns)
 
@@ -138,6 +144,8 @@ defmodule ArcoLive do
       ar_table: ArcoLive.Table.__components__().table,
       ar_input: ArcoLive.Input.__components__().input,
       ar_auto_complete: ArcoLive.AutoComplete.__components__().auto_complete,
+      ar_mentions: ArcoLive.Mentions.__components__().mentions,
+      ar_verification_code: ArcoLive.VerificationCode.__components__().verification_code,
       ar_input_number: ArcoLive.InputNumber.__components__().input_number,
       ar_input_tag: ArcoLive.InputTag.__components__().input_tag,
       ar_checkbox: ArcoLive.Checkbox.__components__().checkbox,
@@ -185,6 +193,8 @@ defmodule ArcoLive do
           ar_table: 1,
           ar_input: 1,
           ar_auto_complete: 1,
+          ar_mentions: 1,
+          ar_verification_code: 1,
           ar_input_number: 1,
           ar_input_tag: 1,
           ar_checkbox: 1,
