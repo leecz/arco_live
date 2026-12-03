@@ -16,6 +16,12 @@ defmodule ArcoLive do
   @doc "Renders an image with loading and preview states using `<.ar_image>`."
   def ar_image(assigns), do: ArcoLive.Image.image(assigns)
 
+  @doc "Renders an image, text, or icon avatar with `<.ar_avatar>`."
+  def ar_avatar(assigns), do: ArcoLive.Avatar.avatar(assigns)
+
+  @doc "Renders a stacked avatar group with `<.ar_avatar_group>`."
+  def ar_avatar_group(assigns), do: ArcoLive.Avatar.avatar_group(assigns)
+
   @doc "Renders a button group with `<.ar_button_group>`."
   def ar_button_group(assigns), do: ArcoLive.ButtonGroup.button_group(assigns)
 
@@ -139,6 +145,8 @@ defmodule ArcoLive do
       ar_button: ArcoLive.Button.__components__().button,
       ar_icon: ArcoLive.Icon.__components__().icon,
       ar_image: ArcoLive.Image.__components__().image,
+      ar_avatar: ArcoLive.Avatar.__components__().avatar,
+      ar_avatar_group: ArcoLive.Avatar.__components__().avatar_group,
       ar_button_group: ArcoLive.ButtonGroup.__components__().button_group,
       ar_space: ArcoLive.Space.__components__().space,
       ar_table: ArcoLive.Table.__components__().table,
@@ -188,6 +196,8 @@ defmodule ArcoLive do
           ar_button: 1,
           ar_icon: 1,
           ar_image: 1,
+          ar_avatar: 1,
+          ar_avatar_group: 1,
           ar_button_group: 1,
           ar_space: 1,
           ar_table: 1,

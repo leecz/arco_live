@@ -4,6 +4,7 @@
 @import "./themes.css" layer(arco.tokens);
 @import "./icon.css" layer(arco.components);
 @import "./image.css" layer(arco.components);
+@import "./avatar.css" layer(arco.components);
 @import "./button.css" layer(arco.components);
 @import "./button_group.css" layer(arco.components);
 @import "./space.css" layer(arco.components);

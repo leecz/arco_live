@@ -24,6 +24,16 @@ defmodule ArcoLiveTest do
     assert html =~ ~s(alt="Cover")
   end
 
+  test "imports ar_avatar and ar_avatar_group" do
+    avatar = render_component(&ar_avatar/1, id: "avatar", label: "A")
+    assert avatar =~ ~s(phx-hook="ArcoLiveAvatar")
+    assert avatar =~ ~s(aria-label="A")
+
+    group = render_component(&ar_avatar_group/1, id: "team", items: ["A", "B"])
+    assert group =~ ~s(role="group")
+    assert group =~ ~s(id="team-avatar-1")
+  end
+
   test "imports ar_button_group" do
     html =
       render_component(&ar_button_group/1,
@@ -369,6 +379,8 @@ defmodule ArcoLiveTest do
     assert components.ar_button == ArcoLive.Button.__components__().button
     assert components.ar_icon == ArcoLive.Icon.__components__().icon
     assert components.ar_image == ArcoLive.Image.__components__().image
+    assert components.ar_avatar == ArcoLive.Avatar.__components__().avatar
+    assert components.ar_avatar_group == ArcoLive.Avatar.__components__().avatar_group
     assert components.ar_button_group == ArcoLive.ButtonGroup.__components__().button_group
     assert components.ar_space == ArcoLive.Space.__components__().space
     assert components.ar_table == ArcoLive.Table.__components__().table
