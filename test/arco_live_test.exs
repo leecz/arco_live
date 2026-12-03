@@ -60,6 +60,14 @@ defmodule ArcoLiveTest do
     assert html =~ "Username"
   end
 
+  test "imports ar_auto_complete" do
+    html = render_component(&ar_auto_complete/1, id: "language", options: ["Elixir"])
+
+    assert html =~ ~s(phx-hook="ArcoLiveAutoComplete")
+    assert html =~ ~s(role="combobox")
+    assert html =~ "Elixir"
+  end
+
   test "imports ar_input_number" do
     html = render_component(&ar_input_number/1, name: "quantity", value: 2)
     assert html =~ ~s(type="number")
@@ -349,6 +357,7 @@ defmodule ArcoLiveTest do
     assert components.ar_space == ArcoLive.Space.__components__().space
     assert components.ar_table == ArcoLive.Table.__components__().table
     assert components.ar_input == ArcoLive.Input.__components__().input
+    assert components.ar_auto_complete == ArcoLive.AutoComplete.__components__().auto_complete
     assert components.ar_input_number == ArcoLive.InputNumber.__components__().input_number
     assert components.ar_input_tag == ArcoLive.InputTag.__components__().input_tag
     assert components.ar_checkbox == ArcoLive.Checkbox.__components__().checkbox

@@ -2,6 +2,7 @@ import ArcoLiveButton from "./Button.js";
 import ArcoLiveIconTransition from "./IconTransition.js";
 import ArcoLiveImage from "./Image.js";
 import ArcoLiveInput from "./Input.js";
+import ArcoLiveAutoComplete from "./AutoComplete.js";
 import ArcoLiveInputNumber from "./InputNumber.js";
 import ArcoLiveInputTag from "./InputTag.js";
 import ArcoLiveCheckbox from "./Checkbox.js";
@@ -33,6 +34,7 @@ const Hooks = {
   ArcoLiveIconTransition,
   ArcoLiveImage,
   ArcoLiveInput,
+  ArcoLiveAutoComplete,
   ArcoLiveInputNumber,
   ArcoLiveInputTag,
   ArcoLiveCheckbox,

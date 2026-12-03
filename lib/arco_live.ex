@@ -28,6 +28,9 @@ defmodule ArcoLive do
   @doc "Renders a single-line input with `<.ar_input>`."
   def ar_input(assigns), do: ArcoLive.Input.input(assigns)
 
+  @doc "Renders a text input with suggestions using `<.ar_auto_complete>`."
+  def ar_auto_complete(assigns), do: ArcoLive.AutoComplete.auto_complete(assigns)
+
   @doc "Renders a numeric input with `<.ar_input_number>`."
   def ar_input_number(assigns), do: ArcoLive.InputNumber.input_number(assigns)
 
@@ -134,6 +137,7 @@ defmodule ArcoLive do
       ar_space: ArcoLive.Space.__components__().space,
       ar_table: ArcoLive.Table.__components__().table,
       ar_input: ArcoLive.Input.__components__().input,
+      ar_auto_complete: ArcoLive.AutoComplete.__components__().auto_complete,
       ar_input_number: ArcoLive.InputNumber.__components__().input_number,
       ar_input_tag: ArcoLive.InputTag.__components__().input_tag,
       ar_checkbox: ArcoLive.Checkbox.__components__().checkbox,
@@ -180,6 +184,7 @@ defmodule ArcoLive do
           ar_space: 1,
           ar_table: 1,
           ar_input: 1,
+          ar_auto_complete: 1,
           ar_input_number: 1,
           ar_input_tag: 1,
           ar_checkbox: 1,

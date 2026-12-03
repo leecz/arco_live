@@ -9,6 +9,7 @@
 @import "./space.css" layer(arco.components);
 @import "./table.css" layer(arco.components);
 @import "./input.css" layer(arco.components);
+@import "./auto_complete.css" layer(arco.components);
 @import "./input_number.css" layer(arco.components);
 @import "./input_tag.css" layer(arco.components);
 @import "./checkbox.css" layer(arco.components);

@@ -26,6 +26,11 @@ defmodule ArcoLive.Input do
   attr(:name, :string, doc: "Native form control name. Required unless `field` is provided.")
   attr(:value, :any, doc: "Current input value. Defaults to an empty string.")
 
+  attr(:standalone, :boolean,
+    default: false,
+    doc: "Allows a nameless input for interactive controls that do not submit a form value."
+  )
+
   attr(:type, :string,
     default: "text",
     doc: "Native HTML input type, such as text, email, password, search, tel, url, or number."
@@ -150,7 +155,7 @@ defmodule ArcoLive.Input do
       |> assign_new(:error, fn -> nil end)
       |> assign_new(:errors, fn -> [] end)
 
-    if is_nil(assigns.name) do
+    if is_nil(assigns.name) && !assigns.standalone do
       raise ArgumentError, "ArcoLive.Input requires a name or a Phoenix form field"
     end
 

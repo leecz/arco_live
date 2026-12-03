@@ -26,6 +26,13 @@ defmodule ArcoLive.InputTest do
     end
   end
 
+  test "allows a nameless input in standalone mode" do
+    html = render_component(&Input.input/1, id: "query", standalone: true)
+
+    assert html =~ ~s(id="query")
+    refute html =~ ~r/<input[^>]*name=/
+  end
+
   test "associates label, required indicator, sublabel, and hint" do
     html =
       render_component(&Input.input/1,
